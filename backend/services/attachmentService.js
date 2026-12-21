@@ -258,5 +258,5 @@ export function crearServicioAdjuntos(pool, { storagePath } = {}) {
       return { ...data, bytes };
     });
   }
-  return { listar, cargar, descargar };
+  return { listar, cargar, descargar, preparar: () => comprobarRaiz(true) };
 }

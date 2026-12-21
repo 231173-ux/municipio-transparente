@@ -1,6 +1,12 @@
 import { crearPool } from '../backend/database/connection.js';
 import { migrarBase } from '../backend/database/migrate.js';
-const pool = crearPool({ ...process.env, DATABASE_URL: process.env.MIGRATION_DATABASE_URL || process.env.DATABASE_URL, DB_USER: process.env.DB_MIGRATION_USER || process.env.DB_USER, DB_PASSWORD: process.env.DB_MIGRATION_PASSWORD || process.env.DB_PASSWORD });
+const env = {...process.env};
+if (env.MIGRATION_DATABASE_URL) env.DATABASE_URL = env.MIGRATION_DATABASE_URL;
+else if (!env.DATABASE_URL && !env.MYSQL_URL && env.DB_MIGRATION_USER) {
+  env.MYSQLUSER = env.DB_MIGRATION_USER;
+  env.MYSQLPASSWORD = env.DB_MIGRATION_PASSWORD || env.DB_PASSWORD;
+}
+const pool = crearPool(env);
 try {
   const resultado = await migrarBase(pool);
   console.log(resultado.inicializada ? 'Migraciones del portal aplicadas. Los datos anteriores se conservan.' : 'Migraciones al día. Los datos existentes se conservan.');

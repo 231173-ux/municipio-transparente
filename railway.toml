@@ -1,0 +1,11 @@
+[build]
+builder = "RAILPACK"
+buildCommand = "npm run build"
+
+[deploy]
+preDeployCommand = ["npm run railway:migrate"]
+startCommand = "npm run railway:start"
+healthcheckPath = "/api/salud"
+healthcheckTimeout = 180
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3

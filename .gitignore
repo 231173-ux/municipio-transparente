@@ -15,6 +15,17 @@ dist-ssr
 .env
 .env.*
 !.env.example
+!.env.railway.example
+.railway/
+.envrc
+*.pfx
+*.p12
+*.crt
+*.cer
+*.der
+*.sql.gz
+*.enc
+/storage/
 certs/
 .local-db/
 .runtime/

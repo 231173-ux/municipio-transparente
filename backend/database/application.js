@@ -25,7 +25,9 @@ export async function crearAplicacionPersistente({ origenes, adaptadores, permit
     const servicio = crearServicioMunicipal(pool, { modo: process.env.PAYMENT_MODE || 'SIMULATION' });
     const checkout = crearCheckoutMunicipal(pool, servicio, adaptadores || crearAdaptadoresMunicipales());
     const municipal = crearRutasMunicipales(servicio, autenticacion, exigirPermiso, { pagosLocales, checkout });
-    const extensiones = [crearRutasCuentas(crearServicioCuentas(pool), autenticacion, exigirPermiso), crearRutasAdjuntos(crearServicioAdjuntos(pool), autenticacion, exigirPermiso), crearRutasCheckoutMunicipal(checkout, autenticacion, pagosLocales)];
+    const adjuntos = crearServicioAdjuntos(pool);
+    if (process.env.NODE_ENV === 'production') await adjuntos.preparar();
+    const extensiones = [crearRutasCuentas(crearServicioCuentas(pool), autenticacion, exigirPermiso), crearRutasAdjuntos(adjuntos, autenticacion, exigirPermiso), crearRutasCheckoutMunicipal(checkout, autenticacion, pagosLocales)];
     const app = crearApp({ origenes, repositorio: crearRepositorioMySQL(pool), autenticacion, pagos: null, almacenamiento: 'mysql', comprobarAlmacenamiento: () => pool.query('SELECT 1'), controlAdmin: controlTransparencia, pagosLegados: false, municipal, extensiones, stripeMunicipalWebhook: checkout.webhook });
     return { app, pool, reviewPending: checkout.reviewPending };
   } catch (error) { await pool.end(); throw error; }
