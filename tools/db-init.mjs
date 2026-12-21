@@ -9,6 +9,11 @@ else if (!env.DATABASE_URL && !env.MYSQL_URL && env.DB_MIGRATION_USER) {
 const pool = crearPool(env);
 try {
   const resultado = await migrarBase(pool);
+  if (process.env.IMPORT_PUBLICATIONS_SHA256) {
+    const { importarPublicaciones } = await import('../backend/database/publicationsMigration.js');
+    const cantidad = await importarPublicaciones(pool, process.env.IMPORT_PUBLICATIONS_SHA256);
+    console.log('Publicaciones importadas:', cantidad);
+  }
   console.log(resultado.inicializada ? 'Migraciones del portal aplicadas. Los datos anteriores se conservan.' : 'Migraciones al día. Los datos existentes se conservan.');
 } catch (error) { console.error('No se pudo inicializar la BD:', error.code || error.message); process.exitCode = 1; }
 finally { await pool.end(); }
