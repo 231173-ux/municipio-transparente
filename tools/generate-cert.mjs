@@ -1,0 +1,13 @@
+import { existsSync, mkdirSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { resolve } from 'node:path';
+const directorio = resolve('certs');
+const certificado = resolve(directorio, 'localhost.pem');
+const privada = resolve(directorio, 'localhost-key.pem');
+if (existsSync(certificado) || existsSync(privada)) throw new Error('Ya existen certificados locales. Se conservan sin sobrescribirlos.');
+const candidatos = [process.env.OPENSSL_PATH, 'openssl', 'C:/Program Files/Git/usr/bin/openssl.exe', 'D:/Program Files/Git/usr/bin/openssl.exe'].filter(Boolean);
+const openssl = candidatos.find(ruta => { try { execFileSync(ruta, ['version'], { stdio: 'ignore', windowsHide: true }); return true; } catch { return false; } });
+if (!openssl) throw new Error('Instala OpenSSL o configura OPENSSL_PATH para generar el certificado local.');
+mkdirSync(directorio, { recursive: true });
+execFileSync(openssl, ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-sha256', '-days', '30', '-keyout', privada, '-out', certificado, '-subj', '/C=PE/O=Proyecto Academico/CN=localhost', '-addext', 'subjectAltName=DNS:localhost,IP:127.0.0.1'], { stdio: 'pipe', windowsHide: true });
+console.log('Certificado local creado en certs/. Es autofirmado y no sustituye el certificado del hosting.');

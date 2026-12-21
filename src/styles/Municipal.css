@@ -1,0 +1,163 @@
+.municipal { width: 100%; max-width: 1200px; margin: 0 auto; padding: 28px clamp(16px, 3vw, 40px) 48px; color: var(--ink); }
+.municipal-heading { margin: 28px 0; border-left: 4px solid var(--teal); padding-left: 20px; }
+.municipal-heading p { color: var(--teal); margin: 0; }
+.municipal h1 { font-size: clamp(26px, 4vw, 36px); margin: 6px 0; color: var(--navy); }
+.municipal h2 { font-size: 21px; }.municipal h3 { font-size: 17px; }
+.municipal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 18px; margin-block: 20px; }
+.municipal-card { padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); margin-block: 16px; min-width: 0; box-shadow: var(--shadow); }
+.municipal-amount { font-size: 25px; color: var(--teal); }
+.municipal a { text-decoration: underline; text-underline-offset: 3px; }.municipal .button { text-decoration: none; }
+.municipal .button-primary { background: var(--teal); }.municipal .button-primary:hover { background: var(--navy); }
+.municipal-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-block: 16px; }
+.municipal-form { display: grid; gap: 16px; max-width: 760px; margin-block: 20px; }.municipal-form label { display: grid; gap: 7px; margin: 0; }.municipal-form fieldset { border: 1px solid var(--line); border-radius: var(--radius-sm); }.municipal-form textarea { min-height: 110px; }
+.municipal-check { min-height:44px; cursor:pointer; display: flex !important; align-items: center; gap: 12px; }.municipal-status { display: inline-block; background: var(--soft); color: var(--navy); border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; font-size: 12px; font-weight: 700; }
+.municipal-error, .municipal-notice { padding: 14px; border-radius: 8px; overflow-wrap: anywhere; }.municipal-error { color: var(--danger); background: #fff1f2; }.municipal-notice { color: var(--success); background: var(--mint); }
+.municipal-table { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-sm); margin-block: 16px; }.municipal table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }.municipal th { background: var(--soft); color: var(--navy); }.municipal th, .municipal td { padding: 14px; border-bottom: 1px solid var(--line); vertical-align: top; }.municipal caption { text-align: left; padding: 14px; font-weight: 700; }
+.municipal pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--soft); padding: 16px; max-height: 420px; overflow-y: auto; }.municipal-timeline { padding-left: 24px; }.municipal-timeline li { padding: 10px 0; }.municipal time { font-size: 13px; color: var(--muted); }.municipal-empty { padding: 24px; background: var(--soft); }
+.municipal-status-PAID,.municipal-status-CONFIRMED,.municipal-status-APROBADO,.municipal-status-VIGENTE { background:var(--mint);color:#175639;border-color:#b5dac8; }
+.municipal-status-FAILED,.municipal-status-DENEGADO,.municipal-status-EXPIRED { background:#fff0f2;color:#982d43;border-color:#e8bbc4; }
+.municipal-status-PENDING,.municipal-status-EN_REVISION,.municipal-status-OBSERVADO { background:#fff4dc;color:#72500d;border-color:#ead39e; }
+.municipal-table:focus-visible { outline:3px solid var(--blue);outline-offset:3px; }
+@media (max-width: 600px) { .municipal { padding-inline: 12px; }.municipal-card { padding: 16px; }.municipal-actions > .button { flex: 1 1 100%; }.municipal th, .municipal td { padding: 10px; } }
+
+.municipal-filters { display:flex; flex-wrap:wrap; align-items:end; gap:12px; margin-block:20px; padding:18px; background:var(--soft); border:1px solid var(--line); border-radius:var(--radius); }
+.municipal-filters label { flex:1 1 160px; margin:0; }
+.municipal-filters .button { flex:0 0 auto; }
+.municipal-pagination { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:20px 0 32px; }
+.municipal-pagination span { flex:1 1 160px; font-size:14px; color:var(--muted); }
+
+.municipal-receipt { margin-block:24px; padding:24px; background:var(--white); border:1px solid var(--line); border-top:4px solid var(--teal); border-radius:var(--radius); }
+.municipal-receipt header { border-bottom:1px solid var(--line); margin-bottom:20px; }
+.municipal-receipt dl { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); }
+.municipal-receipt dt { color:var(--muted); font-size:13px; }
+.municipal-receipt dd { margin:4px 0; overflow-wrap:anywhere; }
+
+/* Administración: formularios con jerarquía y bitácora legible. */
+.municipal-intro { max-width:780px; color:var(--muted); }
+.municipal-form fieldset { display:grid; gap:14px; padding:20px; margin:0; min-width:0; background:var(--white); }
+.municipal-form legend { padding-inline:8px; font-weight:600; color:var(--navy); }
+.municipal-filters .filter-search { flex:2 1 240px; }
+.filter-actions { display:flex; flex-wrap:wrap; gap:10px; margin-left:auto; }
+.audit-table table { min-width:720px; table-layout:fixed; }
+.audit-col-date { width:18%; }.audit-col-user { width:16%; }.audit-col-action { width:27%; }.audit-col-detail { width:39%; }
+.audit-table caption span { display:block; margin-top:4px; color:var(--muted); font-size:12px; font-weight:400; }
+.audit-table td { padding:18px 16px; overflow-wrap:anywhere; }
+.audit-table tbody tr:last-child td { border-bottom:0; }
+.audit-date { display:grid; gap:5px; color:var(--ink); font-size:13px; }
+.audit-date strong { font-weight:500; }.audit-date span { color:var(--muted); font-size:12px; }
+.audit-actor { font-weight:600; font-size:13px; }
+.audit-action { display:block; font-size:14px; line-height:1.5; }
+.audit-resource { display:block; color:var(--muted); font-size:12px; margin:4px 0 9px; }
+.audit-result { display:inline-block; border:1px solid; border-radius:5px; padding:3px 8px; font-size:11px; line-height:1.5; font-weight:600; }
+.audit-result-success { color:#206245; background:#edf7f1; border-color:#cee7d8; }
+.audit-result-warning { color:#805c16; background:#fff6e3; border-color:#e9d9b4; }
+.audit-description p,.audit-reason { margin:0 0 7px; font-size:13px; line-height:1.6; }
+.audit-reason { color:var(--muted); }.audit-reason strong { font-weight:600; }
+.audit-details { margin-top:9px; font-size:12px; }
+.audit-details summary,.csv-format summary { cursor:pointer; color:var(--teal); font-weight:600; padding-block:5px; }
+.audit-details dl { display:grid; grid-template-columns:75px minmax(0,1fr); gap:6px 10px; padding:12px; margin:8px 0 0; border:1px solid var(--line); border-radius:var(--radius-sm); background:var(--soft); }
+.audit-details dt { color:var(--muted); }.audit-details dd { margin:0; overflow-wrap:anywhere; }
+.obligation-registration { margin-top:36px; padding-top:28px; border-top:1px solid var(--line); }
+.registration-header h2 { margin:6px 0 10px; }.registration-header .eyebrow { margin:0; }
+.registration-header p:not(.eyebrow) { max-width:760px; color:var(--muted); margin-top:0; }
+.registration-modes { display:inline-flex; gap:5px; padding:5px; border:1px solid var(--line); background:#eaf0f4; border-radius:10px; margin:4px 0 20px; }
+.registration-modes button { padding:12px 18px; border:1px solid transparent; border-radius:7px; background:transparent; color:var(--muted); font-size:13px; font-weight:600; min-height:44px; }
+.registration-modes .is-selected { color:var(--navy); background:var(--white); border-color:var(--line); box-shadow:0 2px 5px #172b4508; }
+.obligation-form { display:grid; gap:24px; margin-top:8px; }
+.obligation-form fieldset { min-width:0; padding:22px 24px 24px; border:1px solid var(--line); border-radius:var(--radius); background:var(--white); display:grid; gap:18px; margin:0; }
+.obligation-form legend { color:var(--navy); padding-inline:8px; font-size:15px; font-weight:600; }
+.obligation-form legend span { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:50%; background:var(--mint); color:var(--teal); font-size:12px; margin-right:6px; }
+.obligation-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+.obligation-form label { display:grid; gap:8px; margin:0; min-width:0; }
+.obligation-form .municipal-check { display:flex; }
+.obligation-form small { color:var(--muted); font-size:12px; line-height:1.6; font-weight:400; }
+.obligation-form input,.obligation-form select,.obligation-form textarea { min-width:0; }
+.obligation-form textarea { min-height:96px; }
+.registration-footer { display:flex; align-items:center; justify-content:space-between; gap:20px; border-top:1px solid var(--line); padding-top:18px; }
+.registration-footer p { color:var(--muted); font-size:12px; max-width:450px; margin:0; }.registration-footer button { flex-shrink:0; }
+.csv-instructions { display:flex; justify-content:space-between; align-items:center; gap:24px; }.csv-instructions h3 { margin:0 0 6px; }.csv-instructions p { margin:0; color:var(--muted); font-size:14px; max-width:600px; }.csv-instructions button { flex-shrink:0; }
+.csv-format { font-size:13px; padding-block:4px; }.csv-format dl { display:grid; grid-template-columns:120px minmax(0,1fr); gap:10px 16px; padding:18px; border-radius:var(--radius-sm); background:var(--soft); }.csv-format dt { font-weight:600; }.csv-format dd { margin:0; color:var(--muted); }
+.csv-file { border:1px dashed #b8c9d4; border-radius:var(--radius-sm); padding:20px; background:var(--soft); }.csv-file input { background:var(--white); padding:10px; font-size:13px; }
+.csv-review { display:grid; gap:16px; }.csv-review-heading { display:flex; gap:16px; align-items:center; justify-content:space-between; }.csv-review-heading h3 { margin:0; overflow-wrap:anywhere; }
+.csv-totals { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }.csv-totals p { padding:14px; margin:0; border:1px solid var(--line); border-radius:var(--radius-sm); font-size:12px; color:var(--muted); }.csv-totals strong { display:block; color:var(--navy); font-size:18px; margin-bottom:2px; }
+.csv-preview { max-height:400px; margin:0; }.csv-preview table { min-width:760px; }.csv-preview thead th { position:sticky; top:0; }
+@media (max-width:760px) {
+  .filter-actions { width:100%; margin-left:0; }.filter-actions button { flex:1; }
+  .obligation-fields { grid-template-columns:1fr; }
+  .csv-instructions,.registration-footer { flex-direction:column; align-items:stretch; gap:14px; }
+  .csv-totals { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .obligation-form fieldset { padding:18px 16px; }
+}
+@media (max-width:420px) {
+  .registration-modes { display:flex; }.registration-modes button { flex:1; padding:10px; }
+  .csv-format dl { grid-template-columns:1fr; gap:5px; }.csv-format dd { margin-bottom:9px; }
+  .csv-review-heading { align-items:flex-start; flex-direction:column; gap:8px; }
+}
+
+.municipal-filters > .filter-field { flex:1 1 150px; min-width:0; display:grid; gap:8px; }
+.municipal-filters > .filter-search { flex:2 1 240px; }
+.obligation-field { display:grid; gap:8px; align-content:start; min-width:0; }
+.csv-file { display:grid; gap:10px; }
+.payment-method.is-selected { border-color:var(--teal); background:#edf8f5; box-shadow:0 0 0 1px var(--teal); }
+.payment-methods { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; border:0; padding:12px 0 24px; margin:20px 0 0; min-width:0; }
+.payment-methods legend { font-weight:600; color:var(--navy); padding:0; }
+.payment-methods .payment-method { display:flex; align-items:flex-start; gap:12px; padding:20px; border:1px solid var(--line); border-radius:var(--radius); cursor:pointer; margin:0; }
+.payment-method input[type="radio"] { width:24px; height:24px; min-height:24px; flex-shrink:0; margin:2px 0 0; accent-color:var(--teal); }
+.payment-methods > p { grid-column:1/-1; margin:0; }
+.checkout-panel { border-top:1px solid var(--line); margin-top:24px; padding-top:14px; }
+.checkout-totals { display:flex; flex-wrap:wrap; gap:20px 48px; padding:20px; background:var(--soft); border-radius:var(--radius); }
+.checkout-totals dt { color:var(--muted); font-size:13px; }.checkout-totals dd { margin:8px 0 0; font-size:24px; font-weight:600; color:var(--navy); }
+@media(max-width:640px) { .payment-methods { grid-template-columns:1fr; } }
+
+/* Cuenta ciudadana: selección compacta y cesta siempre al alcance. */
+.obligations-checkout { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:24px; align-items:start; padding-bottom:105px; }
+.obligations-catalog { min-width:0; }.obligations-catalog > .municipal-intro { margin-top:0; }
+.obligations-catalog .municipal-filters { margin-top:20px; padding:16px; gap:14px; }.obligations-catalog .filter-search { flex-basis:100%; }.obligations-catalog .filter-actions { margin:0; }
+.obligation-cards { display:grid; gap:16px; }.obligation-card { min-width:0; background:var(--white); border:1px solid var(--line); border-radius:var(--radius); padding:22px; }
+.obligation-card.is-selected { border-color:var(--teal); box-shadow:inset 3px 0 var(--teal); }
+.obligation-card > header { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }.obligation-card header > div { flex:1; min-width:140px; }
+.obligation-card h2 { margin:0 0 4px; font-size:18px; }.obligation-card header p { margin:0; font-size:13px; color:var(--muted); }
+.obligation-symbol { width:40px; height:40px; display:grid; place-items:center; background:#eaf3f8; color:var(--teal); border-radius:10px; }
+.obligation-card-main { display:flex; align-items:center; justify-content:space-between; gap:14px; margin:22px 0 18px; }.obligation-card-main > div { display:grid; gap:4px; }
+.obligation-card-main small { font-size:12px; color:var(--muted); }.obligation-card-main strong { font-size:26px; color:var(--navy); }.obligation-card-main span { font-size:12px; color:var(--muted); }.obligation-card-main .button { gap:8px; font-size:12px; }
+.obligation-breakdown { border-top:1px solid var(--line); padding-top:14px; font-size:12px; color:var(--muted); }.obligation-breakdown summary { cursor:pointer; color:var(--navy); min-height:26px; }.obligation-breakdown p { font-size:12px; line-height:1.7; }
+.obligation-breakdown dl { display:grid; gap:8px; }.obligation-breakdown dl > div { display:flex; justify-content:space-between; gap:12px; }.obligation-breakdown dd { margin:0; }
+.obligations-basket { position:sticky; top:24px; background:var(--white); border:1px solid var(--line); border-top:4px solid var(--teal); border-radius:var(--radius); padding:22px; max-height:calc(100dvh - 48px); overflow:auto; overscroll-behavior:contain; }
+.basket-heading { display:flex; gap:12px; align-items:center; justify-content:space-between; }.basket-heading .eyebrow { font-size:9px; margin:0; }.basket-heading h2 { margin:10px 0 8px; font-size:23px; display:flex; gap:12px; align-items:center; }.basket-heading h2 span { font-size:12px; border-radius:50%; background:var(--mint); color:var(--teal); width:25px; height:25px; display:grid; place-items:center; }
+.basket-empty { display:grid; justify-items:center; text-align:center; gap:12px; padding:28px 6px 18px; color:var(--navy); font-size:14px; }.basket-empty > svg { color:var(--teal); width:32px; height:32px; }.basket-empty small { font-size:12px; color:var(--muted); line-height:1.6; }
+.basket-clear { display:block; border:0; background:transparent; color:var(--teal); font-size:12px; padding:8px 0; text-decoration:underline; text-underline-offset:3px; }
+.basket-items { list-style:none; padding:0; margin:6px 0 16px; max-height:210px; overflow:auto; }.basket-items li { display:flex; gap:12px; align-items:center; justify-content:space-between; padding:14px 0; border-bottom:1px solid var(--line); }.basket-items li > div { display:grid; gap:5px; }.basket-items strong { font-size:13px; }.basket-items small { color:var(--muted); font-size:12px; }.basket-items span { font-size:14px; font-weight:600; color:var(--navy); }
+.basket-remove,.basket-close { display:grid; place-items:center; flex-shrink:0; width:36px; height:36px; border-radius:8px; background:var(--soft); border:1px solid var(--line); color:var(--muted); }
+.obligations-basket .payment-methods,.basket-dialog .payment-methods { grid-template-columns:1fr; gap:10px; padding-bottom:14px; margin-top:10px; }.obligations-basket .payment-method,.basket-dialog .payment-method { padding:14px 12px; }.obligations-basket .payment-method strong,.basket-dialog .payment-method strong { font-size:13px; }.obligations-basket .payment-method small,.basket-dialog .payment-method small { font-size:11px; line-height:1.6; }.obligations-basket .form-help,.basket-dialog .form-help { font-size:11px; line-height:1.7; }
+.basket-checkout { position:sticky; bottom:-22px; background:var(--white); padding:18px 0 6px; border-top:1px solid var(--line); }.basket-total { display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:13px; }.basket-total strong { font-size:25px; color:var(--navy); }.basket-pay { width:100%; margin-top:18px; justify-content:space-between; gap:12px; min-height:48px; }.basket-help { margin:10px 0 0; font-size:11px; text-align:center; color:var(--muted); }
+.basket-usd { font-size:13px; }.basket-usd small { display:block; margin-top:6px; color:var(--muted); font-size:11px; line-height:1.6; }.basket-resume { display:block; font-size:13px; padding:10px 0; }.basket-checkout .municipal-error { font-size:12px; }
+.basket-card-help { font-size:12px; margin:0 0 18px; color:var(--muted); }.basket-card-help summary { color:var(--teal); cursor:pointer; padding:8px 0; }.basket-card-help p { line-height:1.7; }.basket-card-help strong { color:var(--navy); }
+.basket-mobile-feedback { display:none; }.basket-dialog { width:min(440px,calc(100% - 24px)); max-height:calc(100dvh - 28px); border:1px solid var(--line); border-radius:16px; padding:24px; color:var(--ink); overscroll-behavior:contain; }.basket-dialog::backdrop { background:#0e2541a6; }.basket-dialog .basket-checkout { bottom:-24px; }.basket-dialog .basket-close:disabled { opacity:.5; }
+.obligations-basket .basket-pay { display:none; }
+.basket-dock { position:fixed; left:240px; right:0; bottom:0; z-index:30; display:flex; align-items:center; justify-content:space-between; gap:14px; padding:14px 24px max(14px,env(safe-area-inset-bottom)); background:var(--white); border-top:1px solid var(--line); box-shadow:0 -6px 20px #112e4d08; }.basket-dock-summary { border:0; padding:0; background:transparent; color:var(--navy); display:grid; gap:3px; text-align:left; }.basket-dock-summary > span { font-size:11px; }.basket-dock-summary strong { font-size:20px; }.basket-dock-summary small { font-size:10px; color:var(--teal); text-decoration:underline; }.basket-dock > .button { gap:12px; max-width:55%; }
+@media(max-width:1200px) { .obligations-checkout { grid-template-columns:minmax(0,1fr) 310px; gap:18px; }.obligation-card { padding:18px; }.obligation-card-main { align-items:flex-start; flex-direction:column; }.obligation-card-main .button { width:100%; }.obligations-basket { padding:18px; } }
+@media(max-width:1024px) {
+  .obligations-checkout { display:block; padding-bottom:105px; }.obligations-basket { display:none; }.basket-mobile-feedback { display:block; }
+  .obligation-card-main { flex-direction:row; align-items:center; }.obligation-card-main .button { width:auto; }
+}
+@media(max-width:1020px) { .basket-dock { left:210px; } }
+@media(max-width:760px) { .basket-dock { left:0; padding-inline:16px; }.obligation-card-main { align-items:stretch; flex-direction:column; }.obligation-card-main .button { width:100%; }.obligation-card > header { gap:10px; }.obligation-card header > .municipal-status { margin-left:50px; }.basket-dialog { padding:20px; }.basket-dialog .basket-checkout { bottom:-20px; }.obligations-catalog .filter-field { flex-basis:100%; } }
+@media(prefers-reduced-motion:reduce) { .obligations-checkout * { scroll-behavior:auto; } }
+
+.municipal-card summary { min-height:44px; padding-block:11px; cursor:pointer; }
+.service-answer p a { display:inline-block; min-height:24px; line-height:1.7; }
+.service-answer { border-bottom: 1px solid var(--line); padding-block: 4px; }
+.service-answer summary { cursor: pointer; font-weight: 600; padding-block: 14px; color: var(--teal); }
+.service-answer p { margin-top: 0; max-width: 74ch; }
+
+.payment-funnel header, .payment-funnel li > div { display: flex; align-items: center; gap: 16px; justify-content: space-between; flex-wrap: wrap; }
+.payment-funnel header > div:first-child { flex: 1 1 320px; }
+.payment-funnel h2 { margin: 0; }
+.payment-funnel p { font-size: 14px; color: var(--muted); margin: 6px 0 0; max-width: 82ch; }
+.payment-funnel ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,205px),1fr)); gap: 24px; margin-block: 28px; }
+.payment-funnel li { font-size: 14px; }
+.payment-funnel li b { color: var(--teal); font-size: 20px; }
+.payment-funnel progress { display: block; margin: 10px 0; }
+.payment-funnel small { color: var(--muted); font-size: 13px; }
+.funnel-rate { padding: 12px 20px; border-radius: var(--radius); background: var(--mint); color: var(--navy); font-size: 13px; }
+.funnel-rate strong { display: block; font-size: 25px; }

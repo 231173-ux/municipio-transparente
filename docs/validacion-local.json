@@ -1,0 +1,466 @@
+{
+  "entorno": "Local, compilado. Cinco rondas de Lighthouse y dos repeticiones adicionales de Obras tras ampliar los controles interactivos.",
+  "lighthouse": {
+    "inicio": [
+      {
+        "fecha": "2026-12-21T01:09:17.168Z",
+        "version": "13.9.1",
+        "dispositivo": "mobile",
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "LCPms": 1073,
+        "CLS": 0
+      },
+      {
+        "fecha": "2026-12-21T01:17:41.337Z",
+        "version": "13.9.1",
+        "dispositivo": "mobile",
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "LCPms": 1071,
+        "CLS": 0
+      },
+      {
+        "fecha": "2026-12-21T01:18:36.261Z",
+        "version": "13.9.1",
+        "dispositivo": "mobile",
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "LCPms": 1070,
+        "CLS": 0
+      },
+      {
+        "fecha": "2026-12-21T01:26:35.897Z",
+        "version": "13.9.1",
+        "dispositivo": "mobile",
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "LCPms": 1073,
+        "CLS": 0
+      },
+      {
+        "fecha": "2026-12-21T01:43:20.712Z",
+        "version": "13.9.1",
+        "dispositivo": "mobile",
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "LCPms": 1072,
+        "CLS": 0
+      }
+    ],
+    "obras": [
+      {
+        "fecha": "2026-12-21T01:08:35.834Z",
+        "version": "13.9.1",
+        "dispositivo": "mobile",
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "LCPms": 1081,
+        "CLS": 0
+      },
+      {
+        "fecha": "2026-12-21T01:17:01.894Z",
+        "version": "13.9.1",
+        "dispositivo": "mobile",
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "LCPms": 1067,
+        "CLS": 0
+      },
+      {
+        "fecha": "2026-12-21T01:17:55.706Z",
+        "version": "13.9.1",
+        "dispositivo": "mobile",
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "LCPms": 1067,
+        "CLS": 0
+      },
+      {
+        "fecha": "2026-12-21T01:25:57.205Z",
+        "version": "13.9.1",
+        "dispositivo": "mobile",
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "LCPms": 1068,
+        "CLS": 0
+      },
+      {
+        "fecha": "2026-12-21T01:43:34.397Z",
+        "version": "13.9.1",
+        "dispositivo": "mobile",
+        "performance": 94,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "LCPms": 3086,
+        "CLS": 0
+      },
+      {
+        "fecha": "2026-12-21T01:44:30.935Z",
+        "version": "13.9.1",
+        "dispositivo": "mobile",
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "LCPms": 1067,
+        "CLS": 0
+      },
+      {
+        "fecha": "2026-12-21T01:44:44.204Z",
+        "version": "13.9.1",
+        "dispositivo": "mobile",
+        "performance": 94,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "LCPms": 3130,
+        "CLS": 0
+      }
+    ],
+    "documentos": [
+      {
+        "fecha": "2026-12-21T01:08:50.708Z",
+        "version": "13.9.1",
+        "dispositivo": "mobile",
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "LCPms": 1067,
+        "CLS": 0
+      },
+      {
+        "fecha": "2026-12-21T01:17:14.975Z",
+        "version": "13.9.1",
+        "dispositivo": "mobile",
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "LCPms": 1068,
+        "CLS": 0
+      },
+      {
+        "fecha": "2026-12-21T01:18:09.900Z",
+        "version": "13.9.1",
+        "dispositivo": "mobile",
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "LCPms": 1065,
+        "CLS": 0
+      },
+      {
+        "fecha": "2026-12-21T01:26:09.636Z",
+        "version": "13.9.1",
+        "dispositivo": "mobile",
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "LCPms": 1067,
+        "CLS": 0
+      },
+      {
+        "fecha": "2026-12-21T01:43:47.431Z",
+        "version": "13.9.1",
+        "dispositivo": "mobile",
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "LCPms": 1067,
+        "CLS": 0
+      }
+    ],
+    "servicios": [
+      {
+        "fecha": "2026-12-21T01:09:03.463Z",
+        "version": "13.9.1",
+        "dispositivo": "mobile",
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "LCPms": 1063,
+        "CLS": 0.0007145715007034985
+      },
+      {
+        "fecha": "2026-12-21T01:17:28.347Z",
+        "version": "13.9.1",
+        "dispositivo": "mobile",
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "LCPms": 1067,
+        "CLS": 0
+      },
+      {
+        "fecha": "2026-12-21T01:18:22.906Z",
+        "version": "13.9.1",
+        "dispositivo": "mobile",
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "LCPms": 1064,
+        "CLS": 0.0007145715007034985
+      },
+      {
+        "fecha": "2026-12-21T01:26:22.737Z",
+        "version": "13.9.1",
+        "dispositivo": "mobile",
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "LCPms": 1067,
+        "CLS": 0
+      },
+      {
+        "fecha": "2026-12-21T01:43:59.480Z",
+        "version": "13.9.1",
+        "dispositivo": "mobile",
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "LCPms": 1066,
+        "CLS": 0.0007145715007034985
+      }
+    ]
+  },
+  "navegador": {
+    "rutas": [
+      "/",
+      "/presupuesto",
+      "/obras",
+      "/obras/1",
+      "/contrataciones",
+      "/documentos",
+      "/servicios",
+      "/acceso-informacion",
+      "/transparencia/ingresos",
+      "/buscar?q=predial",
+      "/admin/login",
+      "/login",
+      "/mi-cuenta/obligaciones",
+      "/mi-cuenta",
+      "/mi-cuenta/pagos",
+      "/mi-cuenta/tramites",
+      "/mi-cuenta/perfil",
+      "/admin",
+      "/admin/cuentas",
+      "/admin/perfil",
+      "/admin/conceptos",
+      "/admin/obligaciones",
+      "/admin/transacciones",
+      "/admin/reportes",
+      "/admin/auditoria",
+      "/admin/tramites",
+      "/admin/presupuesto",
+      "/admin/obras",
+      "/admin/contrataciones",
+      "/admin/documentos"
+    ],
+    "anchos": [
+      320,
+      390,
+      768,
+      1366
+    ],
+    "combinaciones": 120,
+    "desbordamientos": 0,
+    "recortes": 0,
+    "errores": [],
+    "alertasAxe": 0,
+    "controlesMenoresDe24pxEnAlgunAncho": 0,
+    "nota": "Controles visibles medidos en las vistas examinadas. Lector humano y voz pendientes.",
+    "teclados": {
+      "/": {
+        "brand": "- link \"Municipio Transparente, inicio\":\n  - /url: /\n  - text: Municipio\n  - strong: Transparente",
+        "entered": true,
+        "restored": true
+      },
+      "/mi-cuenta": {
+        "brand": "- link \"Municipio Transparente, inicio\":\n  - /url: /\n  - text: Municipio\n  - strong: Transparente.",
+        "entered": true,
+        "restored": true
+      },
+      "/admin": {
+        "brand": "- link \"Municipio Transparente, inicio\":\n  - /url: /\n  - text: Municipio\n  - strong: Transparente.",
+        "entered": true,
+        "restored": true
+      }
+    }
+  },
+  "consultas": [
+    {
+      "frase": "cómo pagar el impuesto predial",
+      "servicios": 1,
+      "total": 1
+    },
+    {
+      "frase": "pagar arbitrios",
+      "servicios": 1,
+      "total": 1
+    },
+    {
+      "frase": "pago de arbitrios municipales",
+      "servicios": 1,
+      "total": 1
+    },
+    {
+      "frase": "descargar constancia",
+      "servicios": 1,
+      "total": 1
+    },
+    {
+      "frase": "descargar mi constancia de pago",
+      "servicios": 1,
+      "total": 1
+    },
+    {
+      "frase": "perdí mi contraseña",
+      "servicios": 1,
+      "total": 1
+    },
+    {
+      "frase": "ver estado de mi trámite",
+      "servicios": 1,
+      "total": 1
+    },
+    {
+      "frase": "seguimiento de solicitud",
+      "servicios": 2,
+      "total": 2
+    },
+    {
+      "frase": "pedir información pública",
+      "servicios": 1,
+      "total": 1
+    },
+    {
+      "frase": "obras en ejecución",
+      "servicios": 0,
+      "total": 2
+    },
+    {
+      "frase": "presupuesto 2026",
+      "servicios": 0,
+      "total": 4
+    },
+    {
+      "frase": "recibo predial",
+      "servicios": 1,
+      "total": 1
+    },
+    {
+      "frase": "deuda predial",
+      "servicios": 1,
+      "total": 1
+    },
+    {
+      "frase": "mis pagos",
+      "servicios": 1,
+      "total": 1
+    },
+    {
+      "frase": "solicitar información pública",
+      "servicios": 1,
+      "total": 1
+    },
+    {
+      "frase": "impuesto predial 2026",
+      "servicios": 1,
+      "total": 1
+    }
+  ],
+  "seo": {
+    "vite": {
+      "indexables": 27,
+      "canonicasPublicas": 27,
+      "datosEstructurados": 27,
+      "resto": [
+        200,
+        200,
+        200,
+        200,
+        404
+      ]
+    },
+    "express": {
+      "indexables": 27,
+      "canonicasPublicas": 27,
+      "datosEstructurados": 27,
+      "resto": [
+        200,
+        200,
+        200,
+        200,
+        404
+      ]
+    }
+  },
+  "ensayoMySQL": {
+    "obligaciones": 12,
+    "pagos": 10,
+    "firmasComprobadas": 10,
+    "adjuntosPrivados": 0,
+    "tamanos": [
+      1,
+      20,
+      100
+    ],
+    "consultasPorPagina": [
+      3,
+      3,
+      3
+    ],
+    "p95ms": [
+      12.72,
+      17.16,
+      32.18
+    ],
+    "muestrasPorTamano": 20,
+    "escala": {
+      "expedientes": 6,
+      "imagenesGeneradas": 48,
+      "huellasCoincidentes": 48,
+      "bytes": 76645956,
+      "muestraValidada": 10,
+      "copiaSegundos": 4.72,
+      "restauracionSegundos": 17.91
+    }
+  },
+  "pruebas": {
+    "generales": 111,
+    "subconjuntoMunicipal": 37,
+    "subconjuntoLegado": 9,
+    "integracion": 34,
+    "errores": 0,
+    "rutasOpenAPI": 80
+  }
+}

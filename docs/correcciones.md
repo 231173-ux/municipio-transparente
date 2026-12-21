@@ -1,0 +1,51 @@
+# Municipio Transparente · Revisión de entrega
+
+**Estado recomendado** — Validación local con la base MySQL y pasarelas de ensayo. Para abrir la recaudación al público faltan autorizaciones institucionales y pruebas de liquidación externa. El sistema mantiene bloqueado el dinero real.
+
+[Auditoría de partida](auditoria-integral.html) · [Seguimiento de las 23 observaciones](auditoria-acciones.csv) · [Contrato de la API](openapi.json) · [Mediciones posteriores](validacion-local.json)
+
+[Procedimiento de validación operativa y decisiones pendientes](validacion-operativa.md)
+
+## Qué cambió
+
+| ID | Área | Estado | Cambio, evidencia y límite |
+| --- | --- | --- | --- |
+| MT-01 | Pagos | Corregido | Las reservas se revisan al iniciar y cada 10 minutos, hasta 25 intentos por ciclo. Se mantiene la reserva ante incertidumbre. Stripe confirmó la expiración de la última sesión antigua y se liberó. Tesorería debe atender los avisos sin respuesta. |
+| MT-02 | Pagos | Corregido | El historial, el detalle y la vista de impresión distinguen el pago devuelto con su fecha. El original firmado permanece intacto. Se verificó que el mensaje de éxito desaparece tras la devolución. |
+| MT-03 | Operación | Parcial · Tesorería | Se cotejan bruto, comisión, devoluciones y neto por moneda y pasarela. Se añadió la verificación de devoluciones totales externas sin emitir cargos ni reembolsos. Las diferencias bloquean el cierre. Faltan el formato bancario autorizado, los convenios y el tratamiento de devoluciones parciales. |
+| MT-04 | Operación | Configuración institucional | Administración identifica nombres de clase y el estado del autenticador. Se rechazan secretos duplicados o inválidos. Falta confirmar los titulares y provisionar al personal. Los accesos locales se conservaron. |
+| MT-05 | Operación | Verificado localmente | Se ensayaron la restauración del respaldo y otra con 48 imágenes en seis expedientes. Coincidieron las 48 huellas y se validó el formato de diez archivos. La restauración de escala tardó 17,91 s. Quedan por acordar las metas de recuperación institucionales. |
+| MT-06 | Pagos | Configuración de pasarela | Se verificó la conexión a PayPal sandbox y se encontraron cero receptores. El diagnóstico comprueba identificación, URL y cuatro eventos. Falta registrar un dominio HTTPS público y comprobar la entrega desde el proveedor. |
+| MT-07 | Pagos | Corregido | La barra móvil abre el resumen, identifica el método e indica USD cuando se elige PayPal. La orden requiere una segunda acción en la cesta y conserva su clave de idempotencia. |
+| MT-08 | Disponibilidad | Corregido | Cada módulo carga por separado. La portada señala las secciones que faltan y reintenta solo esas consultas. Con Documentos interrumpido se conservaron las cuatro obras. |
+| MT-09 | Rendimiento | Verificado localmente | Inicio, Obras, Documentos y Servicios tuvieron una mediana de 100 en las cuatro categorías móviles. Se requieren mediciones de campo en el alojamiento definitivo. |
+| MT-10 | UX | Corregido | El menú de gestión se pliega en móviles, atiende Escape y devuelve el foco. En 320 y 390 px el título del resumen administrativo quedó a 167 px del borde superior. |
+| MT-11 | Búsqueda | Corregido | Las 16 frases evaluadas ofrecen resultados, incluida la recuperación de acceso. Se reconocen términos habituales, años y estados. Obras en ejecución devuelve dos registros y presupuesto 2026 devuelve cuatro en la muestra. |
+| MT-12 | SEO | Verificado localmente | Las 27 rutas públicas del mapa entregan canonical y metadatos en Express y vista compilada. Las rutas privadas excluyen la indexación y la ruta desconocida responde 404. Revisar el dominio definitivo. |
+| MT-13 | Cuentas | Protocolo pendiente | El código puede revocarse antes de su uso. El servidor exige verificación presencial declarada y referencia de atención. Ocultar el código no equivale a revocarlo. Falta aprobar el protocolo de identidad y entrega. |
+| MT-14 | Accesibilidad | Validación manual | El árbol accesible de los tres espacios expone Municipio Transparente, inicio. Menús comprobados con teclado, Escape y recuperación del foco. Falta validar voz y lectura con equipos físicos. |
+| MT-15 | Datos | Corregido | El tablero, el resumen y la exportación desglosan importes y cantidades por origen y estado. Las devoluciones quedan separadas de los pagos confirmados. |
+| MT-16 | UX | Corregido | Las consultas, año y categoría viajan en la URL. Se recuperan al volver desde un detalle. Se comprobó el regreso al filtro parque. |
+| MT-17 | Pagos | Corregido | Se informa antes de seleccionar que la cesta se vacía al salir o recargar. Las órdenes ya creadas se recuperan desde Mis pagos. No se guardan datos de deuda en el navegador. |
+| MT-18 | Accesibilidad | Validación manual | Se ampliaron controles de preferencias, documentos, métodos de pago y formularios. Cero alertas automáticas en 30 rutas y ningún objetivo interactivo visible medido por debajo de 24 px en 120 combinaciones. Falta comprobar comodidad y navegación con tecnologías de apoyo reales. |
+| MT-19 | Pagos | Corregido | Los listados de órdenes de ambas áreas permiten filtrar por Anulada, con permisos y titularidad aplicados por el servidor. |
+| MT-20 | Datos | Corregido | Las métricas solo se envían con consentimiento y al finalizar una pausa de escritura. Se separan las búsquedas vacías. Se verificaron cero eventos antes de autorizar y un evento de búsqueda después. |
+| MT-21 | Escala | Verificado localmente | La lectura usa tres consultas de datos por página con una instantánea coherente. Se comprobó con 1, 20 y 100 órdenes sintéticas. Falta dimensionar la carga concurrente real. |
+| MT-22 | Mantenimiento | Corregido | Las pruebas del pago municipal y las de la tienda retirada tienen comandos distintos. Se comprobó la correspondencia de las cuatro colecciones públicas y se actualizó el contrato OpenAPI de 80 rutas. |
+| MT-23 | Documentos | Corregido | La constancia se puede imprimir o guardar en PDF con su estado al momento de consulta. El documento firmado se conserva. Se debe volver a Mis pagos para conocer cambios posteriores. |
+
+## Operación y comprobaciones
+
+1. En esta instalación, `npm run portal` inicia la API y sirve la versión compilada en el puerto 5173. Para actualizar otra instalación se requiere Node compatible, `npm ci`, una configuración propia en `.env`, claves persistentes y `npm run db:init`. La migración 007 conserva los usuarios existentes. La carga didáctica es opcional solo al inicializar con `SEED_LAB=true`, nunca en producción.
+2. En Administración de cuentas, asignar los roles mínimos y entregar el código en privado al titular acreditado. El enlace de activación funciona desde ambos accesos. La emisión de un código nuevo sustituye al anterior. Se almacena su resumen, el uso se audita y se revocan sesiones al restablecer la contraseña. Se probaron dos solicitudes simultáneas y solo una tuvo éxito.
+3. El personal usa un secreto individual Base32 de al menos 32 caracteres. Configurar `STAFF_TOTP_SECRETS` como un objeto JSON privado cuya clave es el nombre exacto del usuario y cuyo valor es el secreto de su autenticador. Registrar al responsable inicial antes de exigir el segundo factor. Configurar `REQUIRE_STAFF_MFA=true` para exigirlo en local. En producción se exige siempre. El usuario introduce el código de seis cifras en Acceso administrativo. Se rechaza su reutilización. Evitar conservar secretos en repositorios, capturas o clientes.
+4. El sistema verifica las órdenes pendientes y conserva los saldos reservados ante fallos de comunicación. Tesorería debe revisar las que persistan tras el siguiente ciclo y cotejar la referencia en el proveedor. La URL de regreso por sí sola nunca acredita un pago. Registrar el receptor HTTPS en `/api/v1/integrations/payments/paypal/webhook` del entorno autorizado y configurar `PAYPAL_WEBHOOK_ID`. Para Stripe, registrar `/api/v1/integrations/payments/stripe/webhook` y su secreto de firma. Ver [estados de la sesión de Stripe](https://docs.stripe.com/api/checkout/sessions/object) y [verificación de notificaciones de PayPal](https://developer.paypal.com/api/webhooks/v1/).
+5. El extracto normalizado acepta hasta 100 filas tras la cabecera `pasarela;referencia;moneda;centimos`. Usar la intención de Stripe en PEN o la captura de PayPal en USD, con el importe bruto en unidades menores. La conciliación revalida todo bajo bloqueo. Si algún registro difiere, se conserva el diagnóstico y no se marca ningún pago. La cabecera extendida admite comisiones, devoluciones y netos. Una referencia de ensayo conciliada no equivale a un abono bancario.
+6. Crear copias con `npm run db:backup`. Ensayar con `npm run db:rehearse -- .runtime/NOMBRE.sql.gz.enc --integration` en un equipo con MySQL 8 y las claves correctas. El ensayo usa otro puerto y directorio, comprueba las firmas y el inventario y elimina la instancia temporal. No ejecutar pruebas de escritura en el padrón operativo. Mantener una copia externa cifrada y las claves bajo custodia separada.
+7. Usar `npm run lint`, `npm run build`, `npm test`, `npm run test:contract` y `npm audit`. Los 37 casos de `npm run test:municipal` y los 9 de `npm run test:legacy` son subconjuntos de los 111 casos generales. La restauración ejecutó además 34 casos de integración. La medición de consultas usó 20 muestras por tamaño después de una de calentamiento. El p95 osciló entre 3,63 y 32,18 ms según la carga local, con órdenes sintéticas sin detalle. No representa la capacidad del servidor definitivo.
+
+## Antes de una apertura institucional
+
+- Tesorería debe acreditar el origen de las deudas, tarifas y moneda, convenios de cobro, liquidación neta, comisiones, devolución verificada y tratamiento de excepciones. Mantener separados el historial local y el padrón autorizado.
+- El responsable de acceso debe depurar las cuentas conocidas, renovar claves compartidas, provisionar el segundo factor y documentar la acreditación de identidad. Los códigos no deben enviarse por canales informales.
+- Infraestructura debe validar el dominio y HTTPS, la recepción efectiva de eventos externos, copias externas, restauración con volumen representativo y tiempos de recuperación. Ensayar con personal y vecinos en dispositivos físicos, incluyendo teclado, voz y lector de pantalla.

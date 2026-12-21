@@ -1,0 +1,2151 @@
+{
+  "fecha": "2026-12-20",
+  "motor": "Lighthouse 13.9.1, Edge, móvil, 127.0.0.1:5173",
+  "lighthouse": {
+    "inicio": [
+      {
+        "scores": [
+          99,
+          100,
+          100,
+          100
+        ],
+        "lcp": "1.0 s",
+        "cls": "0",
+        "tbt": "100 ms"
+      },
+      {
+        "scores": [
+          100,
+          100,
+          100,
+          100
+        ],
+        "lcp": "0.9 s",
+        "cls": "0",
+        "tbt": "30 ms"
+      },
+      {
+        "scores": [
+          100,
+          100,
+          100,
+          100
+        ],
+        "lcp": "0.9 s",
+        "cls": "0",
+        "tbt": "30 ms"
+      }
+    ],
+    "obras": [
+      {
+        "scores": [
+          87,
+          100,
+          100,
+          100
+        ],
+        "lcp": "4.1 s",
+        "cls": "0",
+        "tbt": "40 ms"
+      },
+      {
+        "scores": [
+          67,
+          100,
+          100,
+          100
+        ],
+        "lcp": "4.2 s",
+        "cls": "0.408",
+        "tbt": "90 ms"
+      },
+      {
+        "scores": [
+          67,
+          100,
+          100,
+          100
+        ],
+        "lcp": "4.2 s",
+        "cls": "0.408",
+        "tbt": "70 ms"
+      }
+    ],
+    "documentos": [
+      {
+        "scores": [
+          91,
+          100,
+          100,
+          100
+        ],
+        "lcp": "3.4 s",
+        "cls": "0",
+        "tbt": "70 ms"
+      },
+      {
+        "scores": [
+          72,
+          100,
+          100,
+          100
+        ],
+        "lcp": "3.4 s",
+        "cls": "0.408",
+        "tbt": "100 ms"
+      },
+      {
+        "scores": [
+          89,
+          100,
+          100,
+          100
+        ],
+        "lcp": "3.5 s",
+        "cls": "0",
+        "tbt": "160 ms"
+      }
+    ],
+    "servicios": [
+      {
+        "scores": [
+          77,
+          100,
+          100,
+          100
+        ],
+        "lcp": "3.4 s",
+        "cls": "0.281",
+        "tbt": "90 ms"
+      },
+      {
+        "scores": [
+          89,
+          100,
+          100,
+          100
+        ],
+        "lcp": "3.4 s",
+        "cls": "0.019",
+        "tbt": "190 ms"
+      },
+      {
+        "scores": [
+          91,
+          100,
+          100,
+          100
+        ],
+        "lcp": "3.4 s",
+        "cls": "0.019",
+        "tbt": "130 ms"
+      }
+    ]
+  },
+  "rutas": [
+    {
+      "path": "/",
+      "layouts": {
+        "320": {
+          "overflow": 0,
+          "h1Top": 204,
+          "small": 2,
+          "clipped": 0
+        },
+        "390": {
+          "overflow": 0,
+          "h1Top": 204,
+          "small": 4,
+          "clipped": 0
+        },
+        "768": {
+          "overflow": 0,
+          "h1Top": 223,
+          "small": 3,
+          "clipped": 0
+        },
+        "1366": {
+          "overflow": 0,
+          "h1Top": 258,
+          "small": 4,
+          "clipped": 0
+        }
+      },
+      "title": "Información pública y servicios municipales | Municipio Transparente",
+      "h1": 1,
+      "axe": [
+        [
+          "label-content-name-mismatch",
+          "serious",
+          1,
+          ".brand",
+          null
+        ]
+      ]
+    },
+    {
+      "path": "/presupuesto",
+      "layouts": {
+        "320": {
+          "overflow": 0,
+          "h1Top": 261,
+          "small": 2,
+          "clipped": 0
+        },
+        "390": {
+          "overflow": 0,
+          "h1Top": 261,
+          "small": 2,
+          "clipped": 0
+        },
+        "768": {
+          "overflow": 0,
+          "h1Top": 262,
+          "small": 2,
+          "clipped": 0
+        },
+        "1366": {
+          "overflow": 0,
+          "h1Top": 282,
+          "small": 2,
+          "clipped": 0
+        }
+      },
+      "title": "Presupuesto y ejecución del gasto | Municipio Transparente",
+      "h1": 1,
+      "axe": [
+        [
+          "label-content-name-mismatch",
+          "serious",
+          1,
+          ".brand",
+          null
+        ]
+      ]
+    },
+    {
+      "path": "/obras",
+      "layouts": {
+        "320": {
+          "overflow": 0,
+          "h1Top": 261,
+          "small": 2,
+          "clipped": 0
+        },
+        "390": {
+          "overflow": 0,
+          "h1Top": 261,
+          "small": 2,
+          "clipped": 0
+        },
+        "768": {
+          "overflow": 0,
+          "h1Top": 262,
+          "small": 2,
+          "clipped": 0
+        },
+        "1366": {
+          "overflow": 0,
+          "h1Top": 282,
+          "small": 2,
+          "clipped": 0
+        }
+      },
+      "title": "Avance de obras y proyectos municipales | Municipio Transparente",
+      "h1": 1,
+      "axe": [
+        [
+          "label-content-name-mismatch",
+          "serious",
+          1,
+          ".brand",
+          null
+        ]
+      ]
+    },
+    {
+      "path": "/obras/1",
+      "layouts": {
+        "320": {
+          "overflow": 0,
+          "h1Top": 261,
+          "small": 2,
+          "clipped": 0
+        },
+        "390": {
+          "overflow": 0,
+          "h1Top": 261,
+          "small": 2,
+          "clipped": 0
+        },
+        "768": {
+          "overflow": 0,
+          "h1Top": 262,
+          "small": 2,
+          "clipped": 0
+        },
+        "1366": {
+          "overflow": 0,
+          "h1Top": 282,
+          "small": 2,
+          "clipped": 0
+        }
+      },
+      "title": "Mejoramiento de vías del barrio Central | Municipio Transparente",
+      "h1": 1,
+      "axe": [
+        [
+          "label-content-name-mismatch",
+          "serious",
+          1,
+          ".brand",
+          null
+        ]
+      ]
+    },
+    {
+      "path": "/contrataciones",
+      "layouts": {
+        "320": {
+          "overflow": 0,
+          "h1Top": 261,
+          "small": 2,
+          "clipped": 0
+        },
+        "390": {
+          "overflow": 0,
+          "h1Top": 261,
+          "small": 2,
+          "clipped": 0
+        },
+        "768": {
+          "overflow": 0,
+          "h1Top": 262,
+          "small": 2,
+          "clipped": 0
+        },
+        "1366": {
+          "overflow": 0,
+          "h1Top": 282,
+          "small": 2,
+          "clipped": 0
+        }
+      },
+      "title": "Contrataciones y proveedores municipales | Municipio Transparente",
+      "h1": 1,
+      "axe": [
+        [
+          "label-content-name-mismatch",
+          "serious",
+          1,
+          ".brand",
+          null
+        ]
+      ]
+    },
+    {
+      "path": "/documentos",
+      "layouts": {
+        "320": {
+          "overflow": 0,
+          "h1Top": 261,
+          "small": 2,
+          "clipped": 0
+        },
+        "390": {
+          "overflow": 0,
+          "h1Top": 261,
+          "small": 5,
+          "clipped": 0
+        },
+        "768": {
+          "overflow": 0,
+          "h1Top": 262,
+          "small": 4,
+          "clipped": 0
+        },
+        "1366": {
+          "overflow": 0,
+          "h1Top": 282,
+          "small": 5,
+          "clipped": 0
+        }
+      },
+      "title": "Documentos e informes municipales | Municipio Transparente",
+      "h1": 1,
+      "axe": [
+        [
+          "label-content-name-mismatch",
+          "serious",
+          1,
+          ".brand",
+          null
+        ]
+      ]
+    },
+    {
+      "path": "/servicios",
+      "layouts": {
+        "320": {
+          "overflow": 0,
+          "h1Top": 206,
+          "small": 4,
+          "clipped": 0
+        },
+        "390": {
+          "overflow": 0,
+          "h1Top": 206,
+          "small": 4,
+          "clipped": 0
+        },
+        "768": {
+          "overflow": 0,
+          "h1Top": 207,
+          "small": 4,
+          "clipped": 0
+        },
+        "1366": {
+          "overflow": 0,
+          "h1Top": 227,
+          "small": 4,
+          "clipped": 0
+        }
+      },
+      "title": "Servicios, trámites y requisitos | Municipio Transparente",
+      "h1": 1,
+      "axe": [
+        [
+          "label-content-name-mismatch",
+          "serious",
+          1,
+          ".brand",
+          null
+        ]
+      ]
+    },
+    {
+      "path": "/acceso-informacion",
+      "layouts": {
+        "320": {
+          "overflow": 0,
+          "h1Top": 206,
+          "small": 2,
+          "clipped": 0
+        },
+        "390": {
+          "overflow": 0,
+          "h1Top": 206,
+          "small": 2,
+          "clipped": 0
+        },
+        "768": {
+          "overflow": 0,
+          "h1Top": 207,
+          "small": 2,
+          "clipped": 0
+        },
+        "1366": {
+          "overflow": 0,
+          "h1Top": 227,
+          "small": 2,
+          "clipped": 0
+        }
+      },
+      "title": "Solicitud de acceso a la información pública | Municipio Transparente",
+      "h1": 1,
+      "axe": [
+        [
+          "label-content-name-mismatch",
+          "serious",
+          1,
+          ".brand",
+          null
+        ]
+      ]
+    },
+    {
+      "path": "/transparencia/ingresos",
+      "layouts": {
+        "320": {
+          "overflow": 0,
+          "h1Top": 206,
+          "small": 2,
+          "clipped": 0
+        },
+        "390": {
+          "overflow": 0,
+          "h1Top": 206,
+          "small": 2,
+          "clipped": 0
+        },
+        "768": {
+          "overflow": 0,
+          "h1Top": 207,
+          "small": 2,
+          "clipped": 0
+        },
+        "1366": {
+          "overflow": 0,
+          "h1Top": 227,
+          "small": 2,
+          "clipped": 0
+        }
+      },
+      "title": "Recaudación e ingresos municipales | Municipio Transparente",
+      "h1": 1,
+      "axe": [
+        [
+          "label-content-name-mismatch",
+          "serious",
+          1,
+          ".brand",
+          null
+        ]
+      ]
+    },
+    {
+      "path": "/buscar?q=predial",
+      "layouts": {
+        "320": {
+          "overflow": 0,
+          "h1Top": 247,
+          "small": 2,
+          "clipped": 0
+        },
+        "390": {
+          "overflow": 0,
+          "h1Top": 247,
+          "small": 2,
+          "clipped": 0
+        },
+        "768": {
+          "overflow": 0,
+          "h1Top": 248,
+          "small": 2,
+          "clipped": 0
+        },
+        "1366": {
+          "overflow": 0,
+          "h1Top": 268,
+          "small": 2,
+          "clipped": 0
+        }
+      },
+      "title": "Buscar información y servicios | Municipio Transparente",
+      "h1": 1,
+      "axe": [
+        [
+          "label-content-name-mismatch",
+          "serious",
+          1,
+          ".brand",
+          null
+        ]
+      ]
+    },
+    {
+      "path": "/admin/login",
+      "layouts": {
+        "320": {
+          "overflow": 0,
+          "h1Top": 582,
+          "small": 0,
+          "clipped": 0
+        },
+        "390": {
+          "overflow": 0,
+          "h1Top": 555,
+          "small": 0,
+          "clipped": 0
+        },
+        "768": {
+          "overflow": 0,
+          "h1Top": 325,
+          "small": 0,
+          "clipped": 0
+        },
+        "1366": {
+          "overflow": 0,
+          "h1Top": 345,
+          "small": 0,
+          "clipped": 0
+        }
+      },
+      "title": "Acceso administrador | Municipio Transparente",
+      "h1": 1,
+      "axe": [
+        [
+          "label-content-name-mismatch",
+          "serious",
+          1,
+          ".brand",
+          null
+        ]
+      ]
+    },
+    {
+      "path": "/login",
+      "layouts": {
+        "320": {
+          "overflow": 0,
+          "h1Top": 206,
+          "small": 0,
+          "clipped": 0
+        },
+        "390": {
+          "overflow": 0,
+          "h1Top": 206,
+          "small": 0,
+          "clipped": 0
+        },
+        "768": {
+          "overflow": 0,
+          "h1Top": 207,
+          "small": 0,
+          "clipped": 0
+        },
+        "1366": {
+          "overflow": 0,
+          "h1Top": 227,
+          "small": 0,
+          "clipped": 0
+        }
+      },
+      "title": "Acceso ciudadano | Municipio Transparente",
+      "h1": 1,
+      "axe": [
+        [
+          "label-content-name-mismatch",
+          "serious",
+          1,
+          ".brand",
+          null
+        ]
+      ]
+    },
+    {
+      "path": "/mi-cuenta/obligaciones",
+      "layouts": {
+        "320": {
+          "overflow": 0,
+          "h1Top": 512,
+          "small": 0,
+          "clipped": 0
+        },
+        "390": {
+          "overflow": 0,
+          "h1Top": 512,
+          "small": 0,
+          "clipped": 0
+        },
+        "768": {
+          "overflow": 0,
+          "h1Top": 181,
+          "small": 0,
+          "clipped": 0
+        },
+        "1366": {
+          "overflow": 0,
+          "h1Top": 189,
+          "small": 2,
+          "clipped": 0
+        }
+      },
+      "title": "Mis obligaciones | Municipio Transparente",
+      "h1": 1,
+      "axe": [
+        [
+          "region",
+          "moderate",
+          1,
+          ".admin-topbar",
+          null
+        ]
+      ]
+    },
+    {
+      "path": "/mi-cuenta",
+      "layouts": {
+        "320": {
+          "overflow": 0,
+          "h1Top": 512,
+          "small": 0,
+          "clipped": 0
+        },
+        "390": {
+          "overflow": 0,
+          "h1Top": 512,
+          "small": 0,
+          "clipped": 0
+        },
+        "768": {
+          "overflow": 0,
+          "h1Top": 181,
+          "small": 0,
+          "clipped": 0
+        },
+        "1366": {
+          "overflow": 0,
+          "h1Top": 189,
+          "small": 0,
+          "clipped": 0
+        }
+      },
+      "title": "Mi cuenta ciudadana | Municipio Transparente",
+      "h1": 1,
+      "axe": [
+        [
+          "region",
+          "moderate",
+          1,
+          ".admin-topbar",
+          null
+        ]
+      ]
+    },
+    {
+      "path": "/mi-cuenta/pagos",
+      "layouts": {
+        "320": {
+          "overflow": 0,
+          "h1Top": 512,
+          "small": 14,
+          "clipped": 0
+        },
+        "390": {
+          "overflow": 0,
+          "h1Top": 512,
+          "small": 14,
+          "clipped": 0
+        },
+        "768": {
+          "overflow": 0,
+          "h1Top": 181,
+          "small": 14,
+          "clipped": 0
+        },
+        "1366": {
+          "overflow": 0,
+          "h1Top": 189,
+          "small": 14,
+          "clipped": 0
+        }
+      },
+      "title": "Mis pagos | Municipio Transparente",
+      "h1": 1,
+      "axe": [
+        [
+          "landmark-unique",
+          "moderate",
+          1,
+          "form:nth-child(4)",
+          null
+        ],
+        [
+          "region",
+          "moderate",
+          1,
+          ".admin-topbar",
+          null
+        ]
+      ]
+    },
+    {
+      "path": "/mi-cuenta/tramites",
+      "layouts": {
+        "320": {
+          "overflow": 0,
+          "h1Top": 512,
+          "small": 0,
+          "clipped": 0
+        },
+        "390": {
+          "overflow": 0,
+          "h1Top": 512,
+          "small": 0,
+          "clipped": 0
+        },
+        "768": {
+          "overflow": 0,
+          "h1Top": 181,
+          "small": 0,
+          "clipped": 0
+        },
+        "1366": {
+          "overflow": 0,
+          "h1Top": 189,
+          "small": 0,
+          "clipped": 0
+        }
+      },
+      "title": "Mis trámites | Municipio Transparente",
+      "h1": 1,
+      "axe": [
+        [
+          "region",
+          "moderate",
+          1,
+          ".admin-topbar",
+          null
+        ]
+      ]
+    },
+    {
+      "path": "/mi-cuenta/perfil",
+      "layouts": {
+        "320": {
+          "overflow": 0,
+          "h1Top": 512,
+          "small": 0,
+          "clipped": 0
+        },
+        "390": {
+          "overflow": 0,
+          "h1Top": 512,
+          "small": 0,
+          "clipped": 0
+        },
+        "768": {
+          "overflow": 0,
+          "h1Top": 181,
+          "small": 0,
+          "clipped": 0
+        },
+        "1366": {
+          "overflow": 0,
+          "h1Top": 189,
+          "small": 0,
+          "clipped": 0
+        }
+      },
+      "title": "Mi perfil y seguridad | Municipio Transparente",
+      "h1": 1,
+      "axe": [
+        [
+          "region",
+          "moderate",
+          1,
+          ".admin-topbar",
+          null
+        ]
+      ]
+    },
+    {
+      "path": "/admin",
+      "layouts": {
+        "320": {
+          "overflow": 0,
+          "h1Top": 908,
+          "small": 0,
+          "clipped": 0
+        },
+        "390": {
+          "overflow": 0,
+          "h1Top": 778,
+          "small": 0,
+          "clipped": 0
+        },
+        "768": {
+          "overflow": 0,
+          "h1Top": 285,
+          "small": 0,
+          "clipped": 0
+        },
+        "1366": {
+          "overflow": 0,
+          "h1Top": 271,
+          "small": 0,
+          "clipped": 0
+        }
+      },
+      "title": "Panel de administración | Municipio Transparente",
+      "h1": 1,
+      "axe": [
+        [
+          "region",
+          "moderate",
+          1,
+          ".admin-topbar",
+          null
+        ]
+      ]
+    },
+    {
+      "path": "/admin/cuentas",
+      "layouts": {
+        "320": {
+          "overflow": 0,
+          "h1Top": 908,
+          "small": 7,
+          "clipped": 0
+        },
+        "390": {
+          "overflow": 0,
+          "h1Top": 778,
+          "small": 7,
+          "clipped": 0
+        },
+        "768": {
+          "overflow": 0,
+          "h1Top": 285,
+          "small": 7,
+          "clipped": 0
+        },
+        "1366": {
+          "overflow": 0,
+          "h1Top": 271,
+          "small": 7,
+          "clipped": 0
+        }
+      },
+      "title": "Administración municipal | Municipio Transparente",
+      "h1": 1,
+      "axe": [
+        [
+          "region",
+          "moderate",
+          1,
+          ".admin-topbar",
+          null
+        ]
+      ]
+    },
+    {
+      "path": "/admin/perfil",
+      "layouts": {
+        "320": {
+          "overflow": 0,
+          "h1Top": 908,
+          "small": 0,
+          "clipped": 0
+        },
+        "390": {
+          "overflow": 0,
+          "h1Top": 778,
+          "small": 0,
+          "clipped": 0
+        },
+        "768": {
+          "overflow": 0,
+          "h1Top": 285,
+          "small": 0,
+          "clipped": 0
+        },
+        "1366": {
+          "overflow": 0,
+          "h1Top": 271,
+          "small": 0,
+          "clipped": 0
+        }
+      },
+      "title": "Administración municipal | Municipio Transparente",
+      "h1": 1,
+      "axe": [
+        [
+          "region",
+          "moderate",
+          1,
+          ".admin-topbar",
+          null
+        ]
+      ]
+    },
+    {
+      "path": "/admin/conceptos",
+      "layouts": {
+        "320": {
+          "overflow": 0,
+          "h1Top": 908,
+          "small": 1,
+          "clipped": 0
+        },
+        "390": {
+          "overflow": 0,
+          "h1Top": 778,
+          "small": 1,
+          "clipped": 0
+        },
+        "768": {
+          "overflow": 0,
+          "h1Top": 285,
+          "small": 1,
+          "clipped": 0
+        },
+        "1366": {
+          "overflow": 0,
+          "h1Top": 271,
+          "small": 1,
+          "clipped": 0
+        }
+      },
+      "title": "Administración municipal | Municipio Transparente",
+      "h1": 1,
+      "axe": [
+        [
+          "region",
+          "moderate",
+          1,
+          ".admin-topbar",
+          null
+        ]
+      ]
+    },
+    {
+      "path": "/admin/obligaciones",
+      "layouts": {
+        "320": {
+          "overflow": 0,
+          "h1Top": 908,
+          "small": 0,
+          "clipped": 0
+        },
+        "390": {
+          "overflow": 0,
+          "h1Top": 778,
+          "small": 0,
+          "clipped": 0
+        },
+        "768": {
+          "overflow": 0,
+          "h1Top": 285,
+          "small": 0,
+          "clipped": 0
+        },
+        "1366": {
+          "overflow": 0,
+          "h1Top": 271,
+          "small": 0,
+          "clipped": 0
+        }
+      },
+      "title": "Administración municipal | Municipio Transparente",
+      "h1": 1,
+      "axe": [
+        [
+          "region",
+          "moderate",
+          1,
+          ".admin-topbar",
+          null
+        ]
+      ]
+    },
+    {
+      "path": "/admin/transacciones",
+      "layouts": {
+        "320": {
+          "overflow": 0,
+          "h1Top": 908,
+          "small": 3,
+          "clipped": 0
+        },
+        "390": {
+          "overflow": 0,
+          "h1Top": 778,
+          "small": 3,
+          "clipped": 0
+        },
+        "768": {
+          "overflow": 0,
+          "h1Top": 285,
+          "small": 3,
+          "clipped": 0
+        },
+        "1366": {
+          "overflow": 0,
+          "h1Top": 271,
+          "small": 3,
+          "clipped": 0
+        }
+      },
+      "title": "Administración municipal | Municipio Transparente",
+      "h1": 1,
+      "axe": [
+        [
+          "landmark-unique",
+          "moderate",
+          1,
+          ".municipal-filters[aria-label=\"Filtros de consulta\"]:nth-child(3)",
+          null
+        ],
+        [
+          "region",
+          "moderate",
+          1,
+          ".admin-topbar",
+          null
+        ]
+      ]
+    },
+    {
+      "path": "/admin/reportes",
+      "layouts": {
+        "320": {
+          "overflow": 0,
+          "h1Top": 908,
+          "small": 0,
+          "clipped": 0
+        },
+        "390": {
+          "overflow": 0,
+          "h1Top": 778,
+          "small": 0,
+          "clipped": 0
+        },
+        "768": {
+          "overflow": 0,
+          "h1Top": 285,
+          "small": 0,
+          "clipped": 0
+        },
+        "1366": {
+          "overflow": 0,
+          "h1Top": 271,
+          "small": 0,
+          "clipped": 0
+        }
+      },
+      "title": "Reportes de recaudación | Municipio Transparente",
+      "h1": 1,
+      "axe": [
+        [
+          "region",
+          "moderate",
+          1,
+          ".admin-topbar",
+          null
+        ]
+      ]
+    },
+    {
+      "path": "/admin/auditoria",
+      "layouts": {
+        "320": {
+          "overflow": 0,
+          "h1Top": 908,
+          "small": 0,
+          "clipped": 0
+        },
+        "390": {
+          "overflow": 0,
+          "h1Top": 778,
+          "small": 0,
+          "clipped": 0
+        },
+        "768": {
+          "overflow": 0,
+          "h1Top": 285,
+          "small": 0,
+          "clipped": 0
+        },
+        "1366": {
+          "overflow": 0,
+          "h1Top": 271,
+          "small": 0,
+          "clipped": 0
+        }
+      },
+      "title": "Administración municipal | Municipio Transparente",
+      "h1": 1,
+      "axe": [
+        [
+          "region",
+          "moderate",
+          1,
+          ".admin-topbar",
+          null
+        ]
+      ]
+    },
+    {
+      "path": "/admin/tramites",
+      "layouts": {
+        "320": {
+          "overflow": 0,
+          "h1Top": 908,
+          "small": 0,
+          "clipped": 0
+        },
+        "390": {
+          "overflow": 0,
+          "h1Top": 778,
+          "small": 0,
+          "clipped": 0
+        },
+        "768": {
+          "overflow": 0,
+          "h1Top": 285,
+          "small": 0,
+          "clipped": 0
+        },
+        "1366": {
+          "overflow": 0,
+          "h1Top": 271,
+          "small": 0,
+          "clipped": 0
+        }
+      },
+      "title": "Administración municipal | Municipio Transparente",
+      "h1": 1,
+      "axe": [
+        [
+          "region",
+          "moderate",
+          1,
+          ".admin-topbar",
+          null
+        ]
+      ]
+    },
+    {
+      "path": "/admin/presupuesto",
+      "layouts": {
+        "320": {
+          "overflow": 0,
+          "h1Top": 829,
+          "small": 0,
+          "clipped": 0
+        },
+        "390": {
+          "overflow": 0,
+          "h1Top": 699,
+          "small": 0,
+          "clipped": 0
+        },
+        "768": {
+          "overflow": 0,
+          "h1Top": 206,
+          "small": 0,
+          "clipped": 0
+        },
+        "1366": {
+          "overflow": 0,
+          "h1Top": 192,
+          "small": 0,
+          "clipped": 0
+        }
+      },
+      "title": "Administración municipal | Municipio Transparente",
+      "h1": 1,
+      "axe": [
+        [
+          "region",
+          "moderate",
+          1,
+          ".admin-topbar",
+          null
+        ]
+      ]
+    },
+    {
+      "path": "/admin/obras",
+      "layouts": {
+        "320": {
+          "overflow": 0,
+          "h1Top": 829,
+          "small": 0,
+          "clipped": 0
+        },
+        "390": {
+          "overflow": 0,
+          "h1Top": 699,
+          "small": 0,
+          "clipped": 0
+        },
+        "768": {
+          "overflow": 0,
+          "h1Top": 206,
+          "small": 0,
+          "clipped": 0
+        },
+        "1366": {
+          "overflow": 0,
+          "h1Top": 192,
+          "small": 0,
+          "clipped": 0
+        }
+      },
+      "title": "Administración municipal | Municipio Transparente",
+      "h1": 1,
+      "axe": [
+        [
+          "region",
+          "moderate",
+          1,
+          ".admin-topbar",
+          null
+        ]
+      ]
+    },
+    {
+      "path": "/admin/contrataciones",
+      "layouts": {
+        "320": {
+          "overflow": 0,
+          "h1Top": 829,
+          "small": 0,
+          "clipped": 0
+        },
+        "390": {
+          "overflow": 0,
+          "h1Top": 699,
+          "small": 0,
+          "clipped": 0
+        },
+        "768": {
+          "overflow": 0,
+          "h1Top": 206,
+          "small": 0,
+          "clipped": 0
+        },
+        "1366": {
+          "overflow": 0,
+          "h1Top": 192,
+          "small": 0,
+          "clipped": 0
+        }
+      },
+      "title": "Administración municipal | Municipio Transparente",
+      "h1": 1,
+      "axe": [
+        [
+          "region",
+          "moderate",
+          1,
+          ".admin-topbar",
+          null
+        ]
+      ]
+    },
+    {
+      "path": "/admin/documentos",
+      "layouts": {
+        "320": {
+          "overflow": 0,
+          "h1Top": 829,
+          "small": 0,
+          "clipped": 0
+        },
+        "390": {
+          "overflow": 0,
+          "h1Top": 699,
+          "small": 0,
+          "clipped": 0
+        },
+        "768": {
+          "overflow": 0,
+          "h1Top": 206,
+          "small": 0,
+          "clipped": 0
+        },
+        "1366": {
+          "overflow": 0,
+          "h1Top": 192,
+          "small": 0,
+          "clipped": 0
+        }
+      },
+      "title": "Administración municipal | Municipio Transparente",
+      "h1": 1,
+      "axe": [
+        [
+          "region",
+          "moderate",
+          1,
+          ".admin-topbar",
+          null
+        ]
+      ]
+    }
+  ],
+  "consultas": {
+    "queries": [
+      [
+        "cómo pagar el impuesto predial",
+        1,
+        1
+      ],
+      [
+        "pagar arbitrios",
+        1,
+        1
+      ],
+      [
+        "pago de arbitrios municipales",
+        1,
+        1
+      ],
+      [
+        "descargar constancia",
+        1,
+        1
+      ],
+      [
+        "descargar mi constancia de pago",
+        1,
+        1
+      ],
+      [
+        "perdí mi contraseña",
+        0,
+        0
+      ],
+      [
+        "ver estado de mi trámite",
+        0,
+        0
+      ],
+      [
+        "seguimiento de solicitud",
+        2,
+        2
+      ],
+      [
+        "pedir información pública",
+        1,
+        1
+      ],
+      [
+        "obras en ejecución",
+        0,
+        0
+      ],
+      [
+        "presupuesto 2026",
+        0,
+        0
+      ],
+      [
+        "recibo predial",
+        0,
+        0
+      ],
+      [
+        "deuda predial",
+        1,
+        1
+      ],
+      [
+        "mis pagos",
+        1,
+        1
+      ],
+      [
+        "solicitar información pública",
+        1,
+        1
+      ],
+      [
+        "impuesto predial 2026",
+        0,
+        0
+      ]
+    ],
+    "metrics": [
+      {
+        "event": "page_view",
+        "section": "/buscar",
+        "consent": true
+      },
+      {
+        "event": "search",
+        "section": "/buscar",
+        "consent": true
+      },
+      {
+        "event": "page_view",
+        "section": "/obras",
+        "consent": true
+      }
+    ],
+    "files": [
+      [
+        200,
+        "application/pdf",
+        2483
+      ],
+      [
+        200,
+        "application/pdf",
+        2465
+      ],
+      [
+        200,
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        4050
+      ],
+      [
+        200,
+        "application/pdf",
+        2433
+      ]
+    ],
+    "backFilter": "",
+    "beforeConsent": 0,
+    "outage": {
+      "works": 0,
+      "retry": 1,
+      "message": "Backend desactivado",
+      "worksAfterRetry": 4
+    }
+  },
+  "devolucion": {
+    "resume": 2,
+    "refund": true,
+    "successAfterRefund": true,
+    "refundVisible": false
+  },
+  "cesta": {
+    "payable": 1,
+    "methods": [
+      [
+        "STRIPE",
+        true,
+        true
+      ],
+      [
+        "PAYPAL",
+        true,
+        false
+      ]
+    ],
+    "usd": 1,
+    "dock": {
+      "hasUsd": false,
+      "hasPaypal": true
+    },
+    "keptAfterReload": 0,
+    "short": [
+      [
+        "A",
+        "",
+        21
+      ],
+      [
+        "A",
+        "",
+        21
+      ],
+      [
+        "A",
+        "",
+        21
+      ]
+    ],
+    "receipt": true
+  },
+  "seo": {
+    "vite": [
+      {
+        "path": "/",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/presupuesto",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/obras",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/contrataciones",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/documentos",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/servicios",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/acceso-informacion",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/transparencia/ingresos",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/presupuesto/1",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/presupuesto/2",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/presupuesto/3",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/presupuesto/4",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/presupuesto/6",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/presupuesto/7",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/presupuesto/8",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/obras/1",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/obras/2",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/obras/3",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/obras/5",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/contrataciones/1",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/contrataciones/2",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/contrataciones/3",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/contrataciones/4",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/documentos/1",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/documentos/2",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/documentos/3",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/documentos/5",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/admin/login",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/login",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/mi-cuenta",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/buscar",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/pagina-inexistente",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      }
+    ],
+    "express": [
+      {
+        "path": "/",
+        "status": 200,
+        "index": true,
+        "canonical": true,
+        "og": true,
+        "schema": true,
+        "h1": false
+      },
+      {
+        "path": "/presupuesto",
+        "status": 200,
+        "index": true,
+        "canonical": true,
+        "og": true,
+        "schema": true,
+        "h1": false
+      },
+      {
+        "path": "/obras",
+        "status": 200,
+        "index": true,
+        "canonical": true,
+        "og": true,
+        "schema": true,
+        "h1": false
+      },
+      {
+        "path": "/contrataciones",
+        "status": 200,
+        "index": true,
+        "canonical": true,
+        "og": true,
+        "schema": true,
+        "h1": false
+      },
+      {
+        "path": "/documentos",
+        "status": 200,
+        "index": true,
+        "canonical": true,
+        "og": true,
+        "schema": true,
+        "h1": false
+      },
+      {
+        "path": "/servicios",
+        "status": 200,
+        "index": true,
+        "canonical": true,
+        "og": true,
+        "schema": true,
+        "h1": false
+      },
+      {
+        "path": "/acceso-informacion",
+        "status": 200,
+        "index": true,
+        "canonical": true,
+        "og": true,
+        "schema": true,
+        "h1": false
+      },
+      {
+        "path": "/transparencia/ingresos",
+        "status": 200,
+        "index": true,
+        "canonical": true,
+        "og": true,
+        "schema": true,
+        "h1": false
+      },
+      {
+        "path": "/presupuesto/1",
+        "status": 200,
+        "index": true,
+        "canonical": true,
+        "og": true,
+        "schema": true,
+        "h1": false
+      },
+      {
+        "path": "/presupuesto/2",
+        "status": 200,
+        "index": true,
+        "canonical": true,
+        "og": true,
+        "schema": true,
+        "h1": false
+      },
+      {
+        "path": "/presupuesto/3",
+        "status": 200,
+        "index": true,
+        "canonical": true,
+        "og": true,
+        "schema": true,
+        "h1": false
+      },
+      {
+        "path": "/presupuesto/4",
+        "status": 200,
+        "index": true,
+        "canonical": true,
+        "og": true,
+        "schema": true,
+        "h1": false
+      },
+      {
+        "path": "/presupuesto/6",
+        "status": 200,
+        "index": true,
+        "canonical": true,
+        "og": true,
+        "schema": true,
+        "h1": false
+      },
+      {
+        "path": "/presupuesto/7",
+        "status": 200,
+        "index": true,
+        "canonical": true,
+        "og": true,
+        "schema": true,
+        "h1": false
+      },
+      {
+        "path": "/presupuesto/8",
+        "status": 200,
+        "index": true,
+        "canonical": true,
+        "og": true,
+        "schema": true,
+        "h1": false
+      },
+      {
+        "path": "/obras/1",
+        "status": 200,
+        "index": true,
+        "canonical": true,
+        "og": true,
+        "schema": true,
+        "h1": false
+      },
+      {
+        "path": "/obras/2",
+        "status": 200,
+        "index": true,
+        "canonical": true,
+        "og": true,
+        "schema": true,
+        "h1": false
+      },
+      {
+        "path": "/obras/3",
+        "status": 200,
+        "index": true,
+        "canonical": true,
+        "og": true,
+        "schema": true,
+        "h1": false
+      },
+      {
+        "path": "/obras/5",
+        "status": 200,
+        "index": true,
+        "canonical": true,
+        "og": true,
+        "schema": true,
+        "h1": false
+      },
+      {
+        "path": "/contrataciones/1",
+        "status": 200,
+        "index": true,
+        "canonical": true,
+        "og": true,
+        "schema": true,
+        "h1": false
+      },
+      {
+        "path": "/contrataciones/2",
+        "status": 200,
+        "index": true,
+        "canonical": true,
+        "og": true,
+        "schema": true,
+        "h1": false
+      },
+      {
+        "path": "/contrataciones/3",
+        "status": 200,
+        "index": true,
+        "canonical": true,
+        "og": true,
+        "schema": true,
+        "h1": false
+      },
+      {
+        "path": "/contrataciones/4",
+        "status": 200,
+        "index": true,
+        "canonical": true,
+        "og": true,
+        "schema": true,
+        "h1": false
+      },
+      {
+        "path": "/documentos/1",
+        "status": 200,
+        "index": true,
+        "canonical": true,
+        "og": true,
+        "schema": true,
+        "h1": false
+      },
+      {
+        "path": "/documentos/2",
+        "status": 200,
+        "index": true,
+        "canonical": true,
+        "og": true,
+        "schema": true,
+        "h1": false
+      },
+      {
+        "path": "/documentos/3",
+        "status": 200,
+        "index": true,
+        "canonical": true,
+        "og": true,
+        "schema": true,
+        "h1": false
+      },
+      {
+        "path": "/documentos/5",
+        "status": 200,
+        "index": true,
+        "canonical": true,
+        "og": true,
+        "schema": true,
+        "h1": false
+      },
+      {
+        "path": "/admin/login",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/login",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/mi-cuenta",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/buscar",
+        "status": 200,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      },
+      {
+        "path": "/pagina-inexistente",
+        "status": 404,
+        "index": false,
+        "canonical": false,
+        "og": false,
+        "schema": false,
+        "h1": false
+      }
+    ]
+  },
+  "materiales": [
+    "AIS84_Semana10_Laboratorio.docx",
+    "AIS84_Semana12_Laboratorio.docx",
+    "AIS84_Semana13_Laboratorio.docx",
+    "AIS84_Semana14_Laboratorio.docx",
+    "AIS84_Semana15_Laboratorio.docx",
+    "AIS84_Semana1_2Teoria.pptx",
+    "AIS84_Semana1_Teoria.pptx",
+    "AIS84_Semana2_Teoria.pptx",
+    "AIS84_Semana3_Teoria (1).pptx",
+    "AIS84_Semana4_Teoria.pptx",
+    "AIS84_Semana5_Teoria.pptx",
+    "AIS84_Semana7_Laboratorio.docx",
+    "AIS84_Semana8_Laboratorio.docx",
+    "AIS84_Semana9_Laboratorio (1).docx",
+    "AuditoriaComercio.docx",
+    "Entregable_Laboratorio_Semana7.docx",
+    "Entregable_Laboratorio_Semanaa7.docx",
+    "Laboratorio_Semana9_Parte01.docx",
+    "S10 Presentaci_n_de_comercio_electr_nico.pptx",
+    "s12 Fundamentos_Marketing_Digital_y_Embudos_de_Conversion_Funnels.pptx",
+    "s13 Estrategias SEO y Core Web Vitals.pptx",
+    "S7 Seguridad_Web_SSL_OWASP.pptx",
+    "S8 Presentaci_n_de_comercio_electr_nico.pptx",
+    "S9 Presentaci_n_de_comercio_electr_nico.pptx",
+    "Semana 14 - Estrategias SEM y publicidad digital.pptx",
+    "Semana 15 - Analítica web y marketing de contenidos.pptx",
+    "Semana16_Optimizacion_vs_Posicionamiento_Web_SEO_SEM.pptx",
+    "Semana4_Laboratorio (1).docx",
+    "Semana5_Laboratorio.docx"
+  ]
+}
