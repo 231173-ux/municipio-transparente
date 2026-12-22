@@ -9,6 +9,24 @@ const catalogo = [
   ['ARBITRIOS', 'Arbitrios municipales', 'ARBITRIO'],
 ];
 
+// Alta opcional de un padrón independiente. La vinculación requiere verificación administrativa.
+export async function agregarPadronCiudadano(pool, env) {
+  if (env.PAYMENT_MODE !== 'SIMULATION' || env.ADD_CITIZEN_TAXPAYER !== 'true') return;
+  await transaccion(pool, async cx => {
+    const paso = '012_padron_ciudadano';
+    const [[origen]] = await cx.execute('SELECT version FROM migraciones WHERE version=? FOR UPDATE', [version]);
+    if (!origen) return;
+    const [[hecha]] = await cx.execute('SELECT version FROM migraciones WHERE version=?', [paso]);
+    if (hecha) return;
+    const id = randomUUID();
+    await cx.execute('INSERT INTO contribuyentes (id,nombre,referencia,ambiente) VALUES (?,?,?,?)',
+      [id,'Ciudadano 4','MT-2026-004','SIMULATION']);
+    await cx.execute('INSERT INTO auditoria (id,accion,recurso,recurso_id,resumen,motivo) VALUES (?,?,?,?,?,?)',
+      [randomUUID(),'TAXPAYER_CREATED','contribuyente',id,JSON.stringify({source:paso}),'Demo-Creacion de ciudadano']);
+    await cx.execute('INSERT INTO migraciones(version) VALUES (?)', [paso]);
+  });
+}
+
 // Solo el catálogo original, sin reactivar suspensiones ni sobrescribir ediciones posteriores.
 export async function habilitarRegistroConsulta(pool, env) {
   if (env.PAYMENT_MODE !== 'SIMULATION') return;
