@@ -8,9 +8,14 @@ export function configureRailway(env, phase) {
   if (env.SEED_LAB === 'true') throw Error('SEED_LAB no está permitido en producción.');
   Object.assign(env, {
     NODE_ENV:'production', HOST:'0.0.0.0', SERVE_FRONTEND:'true', TRUST_PROXY:'1',
-    PAYMENT_MODE:'SIMULATION', MUNICIPAL_SANDBOX_PAYMENTS:'false',
+    PAYMENT_MODE:'SIMULATION', MUNICIPAL_SANDBOX_PAYMENTS:env.MUNICIPAL_SANDBOX_PAYMENTS==='true'?'true':'false',
     ALLOW_REGISTRATION:'false', REQUIRE_STAFF_MFA:'true',
   });
+  if (env.MUNICIPAL_SANDBOX_PAYMENTS === 'true') {
+    if (!/^sk_test_[A-Za-z0-9_]+$/.test(env.STRIPE_SECRET_KEY || '')) throw Error('Se requiere una clave Stripe de prueba.');
+    if (!env.PAYPAL_CLIENT_ID || !env.PAYPAL_CLIENT_SECRET || env.PAYPAL_BASE_URL !== 'https://api-m.sandbox.paypal.com')
+      throw Error('Configura únicamente PayPal Sandbox.');
+  }
   env.ADMIN_USER ||= 'admin';
   if (!/^[a-zA-Z0-9_.-]{3,60}$/.test(env.ADMIN_USER) ||
       !env.ADMIN_PASSWORD || env.ADMIN_PASSWORD.length<12 || env.ADMIN_PASSWORD.length>128)

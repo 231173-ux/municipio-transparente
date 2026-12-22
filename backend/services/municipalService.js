@@ -368,8 +368,11 @@ export function crearServicioMunicipal(pool, { modo = 'SIMULATION', cripto = cre
     return representarObligacion(row);
   }
   async function crearOrden(actor, key, body, {source='SIMULATION'}={}) {
-    simulacion(); m.uuid(key); m.objeto(body, ['obligationIds', 'paymentChannel','paymentMethod']);
+    m.uuid(key); m.objeto(body, ['obligationIds', 'paymentChannel','paymentMethod']);
     const method=m.enumeracion(body.paymentMethod||'LOCAL',['LOCAL','STRIPE','PAYPAL']);
+    if (modo !== 'SIMULATION') throw noExiste();
+    if (process.env.NODE_ENV === 'production' && (process.env.MUNICIPAL_SANDBOX_PAYMENTS !== 'true' ||
+      method === 'LOCAL' || source !== 'SIMULATION')) throw noExiste();
     m.enumeracion(source,['SIMULATION','ACADEMIC_SEED']);
     m.enumeracion(body.paymentChannel, ['DEMO']);
     if (!Array.isArray(body.obligationIds) || body.obligationIds.length < 1 || body.obligationIds.length > 50) throw new ApiError(400, 'Selecciona de 1 a 50 obligaciones.');

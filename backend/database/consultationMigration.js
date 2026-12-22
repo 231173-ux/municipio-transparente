@@ -9,31 +9,42 @@ const catalogo = [
   ['ARBITRIOS', 'Arbitrios municipales', 'ARBITRIO'],
 ];
 
-// Solo el catálogo de la carga 009, sin reactivar suspensiones posteriores ni habilitar pagos.
+// Solo el catálogo original, sin reactivar suspensiones ni sobrescribir ediciones posteriores.
 export async function habilitarRegistroConsulta(pool, env) {
-  if (env.PAYMENT_MODE !== 'SIMULATION' || env.MUNICIPAL_SANDBOX_PAYMENTS !== 'false') return;
+  if (env.PAYMENT_MODE !== 'SIMULATION') return;
+  await avanzarCatalogo(pool, env, registro, false);
+  if (env.MUNICIPAL_SANDBOX_PAYMENTS === 'true') {
+    await avanzarCatalogo(pool, env, '011_pagos_sandbox', true);
+  }
+}
+
+async function avanzarCatalogo(pool, env, paso, sandbox) {
   return transaccion(pool, async cx => {
-    const [[origen]] = await cx.execute('SELECT version FROM migraciones WHERE version=? FOR UPDATE', [version]);
+    const [[origen]] = await cx.execute('SELECT version FROM migraciones WHERE version=? FOR UPDATE', [sandbox ? registro : version]);
     if (!origen) return;
-    const [[hecha]] = await cx.execute('SELECT version FROM migraciones WHERE version=?', [registro]);
+    const [[hecha]] = await cx.execute('SELECT version FROM migraciones WHERE version=?', [paso]);
     if (hecha) return;
     const [[admin]] = await cx.execute("SELECT id FROM usuarios WHERE nombre=? AND rol='administrador' AND activo=1", [env.ADMIN_USER]);
     if (!admin) throw Error('Administrador inicial no disponible.');
     for (const [codigo, nombre, tipo] of catalogo) {
       const [[fila]] = await cx.execute(`SELECT * FROM conceptos_cobro
         WHERE codigo=? AND nombre=? AND tipo=? AND autoridad='Catálogo de referencia'
-        AND ambiente='SIMULATION' AND version=1 AND estado='SUSPENDIDO'
-        AND pago_en_linea=FALSE AND creado_por=? FOR UPDATE`, [codigo,nombre,tipo,admin.id]);
+        AND ambiente='SIMULATION' AND version=? AND estado=?
+        AND pago_en_linea=FALSE AND creado_por=? FOR UPDATE`, [codigo,nombre,tipo,sandbox?2:1,sandbox?'VIGENTE':'SUSPENDIDO',admin.id]);
       if (!fila) continue;
       fila.estado = 'VIGENTE';
+      fila.pago_en_linea = sandbox;
+      if (sandbox) fila.fundamento = 'Importes referenciales. Pagos en entorno sandbox, sin cargos reales.';
       fila.version++;
-      await cx.execute('UPDATE conceptos_cobro SET estado=?,version=? WHERE id=?', [fila.estado,fila.version,fila.id]);
+      await cx.execute('UPDATE conceptos_cobro SET estado=?,version=?,pago_en_linea=?,fundamento=? WHERE id=?',
+        [fila.estado,fila.version,sandbox,fila.fundamento,fila.id]);
       await cx.execute('INSERT INTO versiones_concepto (id,concepto_id,version,datos,actor_id) VALUES (?,?,?,?,?)',
         [randomUUID(),fila.id,fila.version,JSON.stringify(concepto(fila)),admin.id]);
       await cx.execute('INSERT INTO auditoria (id,accion,recurso,recurso_id,resumen,motivo) VALUES (?,?,?,?,?,?)',
-        [randomUUID(),'CONCEPT_ACTIVATED','concepto',fila.id,JSON.stringify({codigo,source:registro,payOnline:false}),'Activación para registro individual y CSV sin habilitar cobros.']);
+        [randomUUID(),'CONCEPT_ACTIVATED','concepto',fila.id,JSON.stringify({codigo,source:paso,payOnline:sandbox}),
+          sandbox?'Activación de Stripe Test y PayPal Sandbox.':'Activación para registro individual y CSV sin habilitar cobros.']);
     }
-    await cx.execute('INSERT INTO migraciones(version) VALUES (?)', [registro]);
+    await cx.execute('INSERT INTO migraciones(version) VALUES (?)', [paso]);
   });
 }
 

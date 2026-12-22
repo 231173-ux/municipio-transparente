@@ -54,5 +54,11 @@ test('El generador conserva secretos y Railway exige claves, HTTPS, volumen y se
     assert.equal(env.REQUIRE_STAFF_MFA,'true');
     assert.equal(env.PAYMENT_MODE,'SIMULATION');
     assert.equal(env.MUNICIPAL_SANDBOX_PAYMENTS,'false');
+    const sandbox={...env,MUNICIPAL_SANDBOX_PAYMENTS:'true',STRIPE_SECRET_KEY:'sk_test_example',
+      PAYPAL_CLIENT_ID:'example',PAYPAL_CLIENT_SECRET:'example',PAYPAL_BASE_URL:'https://api-m.sandbox.paypal.com'};
+    configureRailway(sandbox,'start');
+    assert.equal(sandbox.MUNICIPAL_SANDBOX_PAYMENTS,'true');
+    assert.throws(()=>configureRailway({...sandbox,STRIPE_SECRET_KEY:'sk_live_invalid'},'start'));
+    assert.throws(()=>configureRailway({...sandbox,PAYPAL_BASE_URL:'https://api-m.paypal.com'},'start'));
   } finally {rmSync(cwd,{recursive:true,force:true});}
 });

@@ -6,7 +6,8 @@ import { esCuentaCiudadana } from '../../shared/citizens.js';
 import { exchangeRate,convertPenToUsd,paymentMethods } from '../../shared/municipalPayments.js';
 
 export function crearCheckoutMunicipal(pool,municipal,gateways,env=process.env) {
-  const enabled=env.MUNICIPAL_SANDBOX_PAYMENTS==='true'&&env.PAYMENT_MODE==='SIMULATION'&&env.NODE_ENV!=='production';
+  const enabled=env.MUNICIPAL_SANDBOX_PAYMENTS==='true'&&env.PAYMENT_MODE==='SIMULATION'
+    && (env.NODE_ENV!=='production'||(gateways.configuration.environment==='sandbox' && env.FRONTEND_URL?.startsWith('https://')));
   const rate=env.PAYPAL_PEN_PER_USD?exchangeRate(env.PAYPAL_PEN_PER_USD):null;
   const frontend=new URL(env.FRONTEND_URL||'http://127.0.0.1:5173');
   if(frontend.pathname!=='/'||frontend.search||frontend.hash||frontend.username||frontend.password||!['http:','https:'].includes(frontend.protocol)||frontend.protocol==='http:'&&!['localhost','127.0.0.1','[::1]'].includes(frontend.hostname))throw new Error('FRONTEND_URL debe ser un origen HTTPS o localhost.');
