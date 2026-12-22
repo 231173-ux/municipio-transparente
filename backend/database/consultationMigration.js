@@ -3,10 +3,39 @@ import { transaccion } from './connection.js';
 import { concepto } from '../services/municipalMappers.js';
 
 const version = '009_saldos_consulta';
+const registro = '010_registro_obligaciones';
 const catalogo = [
   ['PREDIAL', 'Impuesto predial', 'IMPUESTO'],
   ['ARBITRIOS', 'Arbitrios municipales', 'ARBITRIO'],
 ];
+
+// Solo el catálogo de la carga 009, sin reactivar suspensiones posteriores ni habilitar pagos.
+export async function habilitarRegistroConsulta(pool, env) {
+  if (env.PAYMENT_MODE !== 'SIMULATION' || env.MUNICIPAL_SANDBOX_PAYMENTS !== 'false') return;
+  return transaccion(pool, async cx => {
+    const [[origen]] = await cx.execute('SELECT version FROM migraciones WHERE version=? FOR UPDATE', [version]);
+    if (!origen) return;
+    const [[hecha]] = await cx.execute('SELECT version FROM migraciones WHERE version=?', [registro]);
+    if (hecha) return;
+    const [[admin]] = await cx.execute("SELECT id FROM usuarios WHERE nombre=? AND rol='administrador' AND activo=1", [env.ADMIN_USER]);
+    if (!admin) throw Error('Administrador inicial no disponible.');
+    for (const [codigo, nombre, tipo] of catalogo) {
+      const [[fila]] = await cx.execute(`SELECT * FROM conceptos_cobro
+        WHERE codigo=? AND nombre=? AND tipo=? AND autoridad='Catálogo de referencia'
+        AND ambiente='SIMULATION' AND version=1 AND estado='SUSPENDIDO'
+        AND pago_en_linea=FALSE AND creado_por=? FOR UPDATE`, [codigo,nombre,tipo,admin.id]);
+      if (!fila) continue;
+      fila.estado = 'VIGENTE';
+      fila.version++;
+      await cx.execute('UPDATE conceptos_cobro SET estado=?,version=? WHERE id=?', [fila.estado,fila.version,fila.id]);
+      await cx.execute('INSERT INTO versiones_concepto (id,concepto_id,version,datos,actor_id) VALUES (?,?,?,?,?)',
+        [randomUUID(),fila.id,fila.version,JSON.stringify(concepto(fila)),admin.id]);
+      await cx.execute('INSERT INTO auditoria (id,accion,recurso,recurso_id,resumen,motivo) VALUES (?,?,?,?,?,?)',
+        [randomUUID(),'CONCEPT_ACTIVATED','concepto',fila.id,JSON.stringify({codigo,source:registro,payOnline:false}),'Activación para registro individual y CSV sin habilitar cobros.']);
+    }
+    await cx.execute('INSERT INTO migraciones(version) VALUES (?)', [registro]);
+  });
+}
 
 // Un ejercicio: cuatro cuotas trimestrales y doce mensuales. Importes en céntimos.
 function cuotasConsulta(predial, arbitrios) {

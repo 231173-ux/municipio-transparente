@@ -51,9 +51,9 @@ export function crearServicioMunicipal(pool, { modo = 'SIMULATION', cripto = cre
   function permiso(actor, value) {
     if (!actor?.permisos?.includes(value)) throw new ApiError(403, 'No tienes permiso para esta operación.');
   }
-  function vigente(row) {
+  function vigente(row, { paraPago = true } = {}) {
     const today = fechaActual();
-    if (row.estado !== 'VIGENTE' || row.ambiente !== 'SIMULATION' || !row.pago_en_linea || !row.fundamento?.trim() || m.dia(row.vigente_desde) > today || (row.vigente_hasta && m.dia(row.vigente_hasta) < today)) throw conflicto('El concepto no está vigente o habilitado para simulación.');
+    if (row.estado !== 'VIGENTE' || row.ambiente !== 'SIMULATION' || (paraPago && !row.pago_en_linea) || !row.fundamento?.trim() || m.dia(row.vigente_desde) > today || (row.vigente_hasta && m.dia(row.vigente_hasta) < today)) throw conflicto('El concepto no está vigente o habilitado para simulación.');
   }
   async function bloquearObligaciones(db, ids) {
     const result = [];
@@ -267,7 +267,9 @@ export function crearServicioMunicipal(pool, { modo = 'SIMULATION', cripto = cre
     });
   }
   async function importarObligaciones(actor, body) {
-    permiso(actor, 'obligaciones.cargar'); simulacion(); m.objeto(body, ['reason', 'rows']);
+    permiso(actor, 'obligaciones.cargar');
+    if (modo !== 'SIMULATION') throw noExiste();
+    m.objeto(body, ['reason', 'rows']);
     const reason = m.texto(body.reason, 1000, 5);
     if (!Array.isArray(body.rows) || body.rows.length < 1 || body.rows.length > 100) throw new ApiError(400, 'Carga de 1 a 100 filas.');
     const rows = body.rows.map(row => {
@@ -280,7 +282,7 @@ export function crearServicioMunicipal(pool, { modo = 'SIMULATION', cripto = cre
       for (const id of [...new Set(rows.map(row => row.conceptId))].sort()) {
         const [concept] = await filas(db, 'SELECT * FROM conceptos_cobro WHERE id = ? FOR UPDATE', [id]);
         if (!concept) throw noExiste();
-        vigente(concept);
+        vigente(concept, { paraPago: false });
       }
       const ids = [];
       for (const row of rows) {
