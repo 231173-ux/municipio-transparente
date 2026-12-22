@@ -4,6 +4,7 @@ import { usePortal } from "../../context/PortalContext";
 import EncabezadoPagina from "../../components/EncabezadoPagina";
 import Icon from "../../components/Icon";
 import { destinoSesion } from '../../utils/access';
+const requiereCodigo = import.meta.env.STAFF_MFA_REQUIRED;
 export default function Login() {
   const {
     sesion,
@@ -29,17 +30,22 @@ export default function Login() {
       <span className="quick-icon tone-blue">
         <Icon name="user" />
       </span>
-      <EncabezadoPagina area="Administración" titulo="Acceso administrador" descripcion="Ingresa con tu usuario y contraseña para gestionar registros y publicaciones." />
+      <EncabezadoPagina area="Administración" titulo="Acceso administrador" descripcion={requiereCodigo ? "Ingresa tu usuario, contraseña y código del autenticador." : "Ingresa con tu usuario y contraseña para gestionar registros y publicaciones."} />
       <form aria-busy={enviando || verificandoSesion} onSubmit={async event => {
         event.preventDefault();
         if (enviando || verificandoSesion || !nombre.trim() || !clave) return;
+        const campoCodigo = event.currentTarget.elements.otp;
         setEnviando(true);
         setError("");
         try {
-          const actual = await iniciarSesion(nombre.trim(), clave, 'administracion', new FormData(event.currentTarget).get('otp'));
+          const actual = await iniciarSesion(nombre.trim(), clave, 'administracion', campoCodigo.value);
           navigate(destinoSesion(actual), { replace: true });
         } catch (problema) {
-          setError(problema.message);
+          if (problema.status === 401 && (requiereCodigo || campoCodigo.value)) {
+            campoCodigo.value = "";
+            campoCodigo.focus();
+            setError("Revisa el usuario y la contraseña e introduce un código nuevo del autenticador.");
+          } else setError(problema.message);
         } finally {
           setEnviando(false);
         }
@@ -51,13 +57,10 @@ export default function Login() {
           <input id="access-password" name="password" type={mostrarClave ? "text" : "password"} value={clave} onChange={event => setClave(event.target.value)} placeholder="Ingresa tu contraseña" required maxLength={128} autoComplete="current-password" disabled={enviando} />
           <button type="button" aria-label={mostrarClave ? "Ocultar contraseña" : "Mostrar contraseña"} aria-pressed={mostrarClave} onClick={() => setMostrarClave(actual => !actual)} disabled={enviando}>{mostrarClave ? "Ocultar" : "Mostrar"}</button>
         </div>
+        <label className="password-label" htmlFor="access-otp">Código del autenticador{!requiereCodigo && " (si está activado)"}</label>
+        <input id="access-otp" name="otp" required={requiereCodigo} aria-describedby="otp-help" autoComplete="one-time-code" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} placeholder="6 dígitos" />
+        <p id="otp-help" className="field-help">Usa el código de tu aplicación de autenticación. Cambia cada 30 segundos y solo se puede usar una vez.</p>
         {(error || avisoSesion) && <p className="error-message" role="alert">{error || avisoSesion}</p>}
-        <p className="field-help">Acceso exclusivo para la administración del portal.</p>
-        <details className="access-help">
-          <summary>Usar código del autenticador</summary>
-          <label htmlFor="access-otp">Código de seis dígitos</label>
-          <input id="access-otp" name="otp" autoComplete="one-time-code" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} />
-        </details>
         <button className="button button-primary full-width" type="submit" disabled={enviando || verificandoSesion}>{verificandoSesion ? "Verificando sesión…" : enviando ? "Ingresando…" : "Ingresar al panel"} <Icon name="arrow" /></button>
       </form>
       <Link to="/login?ayuda=acceso">Activar cuenta o recuperar acceso</Link>

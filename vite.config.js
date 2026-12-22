@@ -29,6 +29,9 @@ export default defineConfig(({ mode }) => {
   proxy['/sitemap.xml'] = proxy['/api'];
 
   return {
+    define: {
+      'import.meta.env.STAFF_MFA_REQUIRED': JSON.stringify(Boolean(process.env.RAILWAY_SERVICE_ID) || env.REQUIRE_STAFF_MFA === 'true'),
+    },
     plugins: [react(), !debug && {
       name: 'municipio-dependencias-ligeras',
       apply: 'serve',
