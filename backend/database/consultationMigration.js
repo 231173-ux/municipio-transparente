@@ -1,0 +1,81 @@
+import { randomUUID } from 'node:crypto';
+import { transaccion } from './connection.js';
+import { concepto } from '../services/municipalMappers.js';
+
+const version = '009_saldos_consulta';
+const catalogo = [
+  ['PREDIAL', 'Impuesto predial', 'IMPUESTO'],
+  ['ARBITRIOS', 'Arbitrios municipales', 'ARBITRIO'],
+];
+
+// Un ejercicio: cuatro cuotas trimestrales y doce mensuales. Importes en céntimos.
+function cuotasConsulta(predial, arbitrios) {
+  if (![predial, arbitrios].every(n => Number.isSafeInteger(n) && n > 0 && n <= 1000000000)) {
+    throw Error('Importe de consulta inválido.');
+  }
+  const cuotas = [];
+  for (let i = 0; i < 12; i++) {
+    const fecha = new Date(Date.UTC(2026, 10 + i, 0)).toISOString().slice(0, 10);
+    cuotas.push(['ARBITRIOS', fecha.slice(0, 7), fecha, arbitrios]);
+    if (i % 3 === 1) {
+      const trimestre = ['2026-IV', '2027-I', '2027-II', '2027-III'][Math.floor(i / 3)];
+      cuotas.push(['PREDIAL', trimestre, fecha, predial]);
+    }
+  }
+  return cuotas;
+}
+
+// Importación opcional de los dos conceptos del catálogo local. Sin pagos ni altas de usuarios.
+// El administrador debe verificar los vínculos por separado desde la gestión de cuentas.
+export async function importarSaldosConsulta(pool, env) {
+  if (env.PAYMENT_MODE !== 'SIMULATION' || env.MUNICIPAL_SANDBOX_PAYMENTS !== 'false') {
+    throw Error('La importación requiere pagos externos desactivados.');
+  }
+  return transaccion(pool, async cx => {
+    await cx.execute('SELECT clave FROM configuracion WHERE clave=? FOR UPDATE', ['municipio']);
+    const [[anterior]] = await cx.execute('SELECT version FROM migraciones WHERE version=?', [version]);
+    if (anterior) return 0;
+    const lote = JSON.parse(Buffer.from(env.IMPORT_OBLIGATIONS_BASE64, 'base64').toString('utf8'));
+    if (!Array.isArray(lote) || lote.length !== 3 || !lote.every(par => Array.isArray(par) && par.length === 2)) {
+      throw Error('Lote de saldos inválido.');
+    }
+    const planes = lote.map(par => cuotasConsulta(...par));
+    const [[admin]] = await cx.execute("SELECT id FROM usuarios WHERE nombre=? AND activo=1 AND rol='administrador' FOR UPDATE", [env.ADMIN_USER]);
+    const [[previos]] = await cx.query('SELECT EXISTS(SELECT 1 FROM contribuyentes) OR EXISTS(SELECT 1 FROM conceptos_cobro) AS existen');
+    if (!admin || previos.existen) throw Error('Se requiere el administrador inicial y un padrón vacío.');
+
+    // No publicar tarifas ni atribuir aprobaciones en el destino.
+    const conceptos = new Map();
+    for (const [codigo, nombre, tipo] of catalogo) {
+      const id = randomUUID();
+      const fundamento = 'Importes referenciales para consulta. Sin valor de cobro.';
+      await cx.execute(`INSERT INTO conceptos_cobro
+        (id,codigo,nombre,tipo,categoria,autoridad,fundamento,vigente_desde,vigente_hasta,estado,pago_en_linea,ambiente,creado_por)
+        VALUES (?,?,?,?,?,?,?,'2026-01-01','2027-12-31','SUSPENDIDO',FALSE,'SIMULATION',?)`,
+      [id, codigo, nombre, tipo, 'Tributos municipales', 'Catálogo de referencia', fundamento, admin.id]);
+      const [[fila]] = await cx.execute('SELECT * FROM conceptos_cobro WHERE id=?', [id]);
+      await cx.execute('INSERT INTO versiones_concepto (id,concepto_id,version,datos,actor_id) VALUES (?,?,1,?,?)',
+        [randomUUID(), id, JSON.stringify(concepto(fila)), admin.id]);
+      conceptos.set(codigo, id);
+    }
+
+    let cantidad = 0;
+    for (const [index, cuotas] of planes.entries()) {
+      const id = randomUUID();
+      const referencia = 'MT-2026-00' + (index + 1);
+      await cx.execute('INSERT INTO contribuyentes (id,nombre,referencia,ambiente) VALUES (?,?,?,?)',
+        [id, 'Ciudadano ' + (index + 1), referencia, 'SIMULATION']);
+      for (const [codigo, periodo, fecha, monto] of cuotas) {
+        await cx.execute(`INSERT INTO obligaciones
+          (id,contribuyente_id,concepto_id,periodo,principal,total,saldo,vencimiento,referencia)
+          VALUES (?,?,?,?,?,?,?,?,?)`,
+        [randomUUID(), id, conceptos.get(codigo), periodo, monto, monto, monto, fecha, [referencia,codigo,periodo].join('-')]);
+        cantidad++;
+      }
+    }
+    await cx.execute('INSERT INTO auditoria (id,accion,recurso,resumen,motivo) VALUES (?,?,?,?,?)',
+      [randomUUID(), 'OBLIGATIONS_IMPORTED', 'obligaciones', JSON.stringify({ count: cantidad, environment: 'SIMULATION', source: version }), 'Saldos de consulta sin recaudación en línea.']);
+    await cx.execute('INSERT INTO migraciones (version) VALUES (?)', [version]);
+    return cantidad;
+  });
+}

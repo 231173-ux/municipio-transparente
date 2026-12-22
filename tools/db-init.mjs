@@ -14,6 +14,10 @@ try {
     const cantidad = await importarPublicaciones(pool, process.env.IMPORT_PUBLICATIONS_SHA256);
     console.log('Publicaciones importadas:', cantidad);
   }
+  if (env.IMPORT_OBLIGATIONS_BASE64) {
+    const { importarSaldosConsulta } = await import('../backend/database/consultationMigration.js');
+    console.log('Saldos importados:', await importarSaldosConsulta(pool, env));
+  }
   console.log(resultado.inicializada ? 'Migraciones del portal aplicadas. Los datos anteriores se conservan.' : 'Migraciones al día. Los datos existentes se conservan.');
 } catch (error) { console.error('No se pudo inicializar la BD:', error.code || error.message); process.exitCode = 1; }
 finally { await pool.end(); }
